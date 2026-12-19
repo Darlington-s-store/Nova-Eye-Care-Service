@@ -9,14 +9,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   const checkAuth = useCallback(async () => {
-    const token = sessionStorage.getItem('nova_auth_token');
-    if (!token) {
-      setUser(null);
-      setRoles([]);
-      setLoading(false);
-      return;
-    }
-
+    // SEC-02: the session is carried by an HttpOnly cookie, so we always probe
+    // /auth/me rather than gating on a token in Web Storage. An interim Bearer
+    // fallback (sessionStorage) is attached automatically by the api client when
+    // the cookie session is unavailable.
     const attemptGetMe = async (isRetry = false): Promise<boolean> => {
       try {
         const data = await apiService.auth.getMe();

@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
-import { apiService } from "@/lib/api";
+import { apiService, AUTH_STORAGE_KEYS, clearAuthFlowStorage } from "@/lib/api";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -16,15 +16,14 @@ const ResetPassword = () => {
   const [loading, setLoading] = useState(false);
   const [showPw, setShowPw] = useState(false);
   
-  const resetToken = sessionStorage.getItem("reset_token");
-  const otp = sessionStorage.getItem("reset_otp");
+  const resetToken = sessionStorage.getItem(AUTH_STORAGE_KEYS.resetToken);
 
   useEffect(() => {
-    if (!resetToken || !otp) {
+    if (!resetToken) {
       toast.error("Session expired. Please request a new code.");
       navigate("/forgot-password");
     }
-  }, [resetToken, otp, navigate]);
+  }, [resetToken, navigate]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,16 +41,14 @@ const ResetPassword = () => {
     setLoading(true);
     try {
       const res = await apiService.auth.resetPassword({ 
-        resetOtpToken: resetToken, 
-        otp: otp, 
+        resetToken, 
         newPassword: password 
       });
 
       if (!res.success) throw new Error(res.message || "Failed to reset password");
 
       toast.success("Password reset successfully! You can now sign in.");
-      sessionStorage.removeItem("reset_token");
-      sessionStorage.removeItem("reset_otp");
+      clearAuthFlowStorage();
       navigate("/login");
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } }; message?: string };

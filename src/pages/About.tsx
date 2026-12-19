@@ -124,7 +124,7 @@ const About = () => {
                   <Card className="overflow-hidden h-full rounded-2xl border border-border/70 shadow-sm hover:shadow-md transition-all duration-300 group bg-white">
                     <div className="aspect-[4/5] bg-muted relative overflow-hidden">
                       {m.photo ? (
-                        <img src={m.photo} alt={m.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        <img src={m.photo} alt={m.name} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-muted-foreground">
                           <User className="h-16 w-16 opacity-20" />

@@ -81,7 +81,7 @@ const AdminNotifications = () => {
             variant="outline" 
             size="sm" 
             onClick={clearAll} 
-            className="text-rose-600 border-rose-200 hover:bg-rose-50 rounded-xl h-9 text-xs"
+            className="text-slate-700 border-slate-200 hover:bg-slate-50 rounded-xl h-9 text-xs"
           >
             <Trash2 className="h-3.5 w-3.5 mr-1" /> Clear all
           </Button>

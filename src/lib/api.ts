@@ -5,10 +5,20 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 const api = axios.create({
   baseURL: API_URL,
   timeout: 60000, // 60s timeout — allows headroom for Neon database cold starts and external APIs
+  // SEC-02: send the HttpOnly session cookie (and the CSRF cookie) on every request.
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
 });
+
+// Read a non-HttpOnly cookie (used for the CSRF double-submit token).
+const getCookie = (name: string): string | null => {
+  const match = document.cookie.match(
+    new RegExp('(?:^|; )' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)')
+  );
+  return match ? decodeURIComponent(match[1]) : null;
+};
 
 // Helper to convert snake_case to camelCase
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -27,11 +37,17 @@ const toCamel = (obj: any): any => {
   return obj;
 };
 
-// Add interceptor for auth token
+// Attach the interim Bearer fallback (only present when the cookie session is
+// unavailable) and the CSRF double-submit token for cookie-authenticated writes.
 api.interceptors.request.use((config) => {
   const token = sessionStorage.getItem('nova_auth_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
+  }
+  const method = (config.method || 'get').toLowerCase();
+  if (['post', 'put', 'patch', 'delete'].includes(method)) {
+    const csrf = getCookie('nova_csrf');
+    if (csrf) config.headers['X-CSRF-Token'] = csrf;
   }
   return config;
 });
@@ -54,6 +70,53 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+// Web Storage keys used by the transient auth flows. Only opaque, short-lived
+// server-side references are stored here — never a password, profile, clinical
+// history or OTP code (SEC-01).
+export const AUTH_STORAGE_KEYS = {
+  signupDraftRef: 'signup_draft_ref',
+  resetRef: 'reset_ref',
+  resetToken: 'reset_token',
+} as const;
+
+// Keys written by older releases. They are removed without ever being read or
+// logged, so any values left behind by a previous build are cleared on upgrade.
+const LEGACY_AUTH_STORAGE_KEYS = ['signup_data', 'signup_otp_token', 'reset_otp'];
+
+export const purgeLegacyAuthStorage = () => {
+  LEGACY_AUTH_STORAGE_KEYS.forEach((key) => sessionStorage.removeItem(key));
+};
+
+export const clearAuthFlowStorage = () => {
+  [...LEGACY_AUTH_STORAGE_KEYS, ...Object.values(AUTH_STORAGE_KEYS)].forEach((key) =>
+    sessionStorage.removeItem(key)
+  );
+};
+
+// Ensure legacy sensitive keys are purged as soon as the app boots.
+purgeLegacyAuthStorage();
+
+// SEC-02: the backend issues the session as an HttpOnly cookie. Confirm the cookie
+// session works via /auth/me; only if the browser refuses the cookie (e.g. a
+// cross-site deployment with third-party cookies blocked) fall back to an interim
+// in-session Bearer token. The Bearer fallback is a documented, time-bound migration.
+const establishSession = async (interimToken?: string) => {
+  try {
+    await api.get('/auth/me');
+    sessionStorage.removeItem('nova_auth_token');
+  } catch (err) {
+    const status = (err as { response?: { status?: number } })?.response?.status;
+    if (interimToken && (status === 401 || !status)) {
+      sessionStorage.setItem('nova_auth_token', interimToken);
+      try {
+        await api.get('/auth/me');
+      } catch {
+        sessionStorage.removeItem('nova_auth_token');
+      }
+    }
+  }
+};
 
 export interface AuthResponse {
   token: string;
@@ -243,21 +306,24 @@ export const apiService = {
   auth: {
     login: async (credentials: Record<string, unknown>): Promise<AuthResponse> => {
       const { data } = await api.post('/auth/login', credentials);
-      if (data.token) sessionStorage.setItem('nova_auth_token', data.token);
+      await establishSession(data.token);
       return data;
     },
     register: async (userData: Record<string, unknown>): Promise<AuthResponse> => {
       const { data } = await api.post('/auth/register', userData);
-      if (data.token) sessionStorage.setItem('nova_auth_token', data.token);
+      await establishSession(data.token);
       return data;
     },
     loginWithGoogle: async (idToken: string): Promise<AuthResponse> => {
       const { data } = await api.post('/auth/google', { idToken });
-      if (data.token) sessionStorage.setItem('nova_auth_token', data.token);
+      await establishSession(data.token);
       return data;
     },
     logout: () => {
+      // SEC-02: revoke the session server-side and clear the HttpOnly cookie.
+      api.post('/auth/logout').catch(() => { /* best-effort */ });
       sessionStorage.removeItem('nova_auth_token');
+      clearAuthFlowStorage();
     },
     getMe: async (): Promise<User> => {
       const { data } = await api.get('/auth/me');
@@ -288,38 +354,46 @@ export const apiService = {
       const { data } = await api.get('/auth/captcha');
       return data;
     },
-    sendOtp: async (payload: {
-      email: string;
-      phone?: string;
-      captchaToken?: string;
-      captchaAnswer?: string;
-      channel?: 'email' | 'sms';
-    }): Promise<{
+    // Registration starts a short-lived server-side draft. The browser only ever
+    // receives an opaque reference — never the password, profile or OTP (SEC-01).
+    startRegistration: async (payload: Record<string, unknown>): Promise<{
       message: string;
-      otpToken: string;
+      draftRef: string;
       sentViaEmail: boolean;
       sentViaSMS: boolean;
     }> => {
       const { data } = await api.post('/auth/send-otp', payload);
       return data;
     },
+    resendOtp: async (draftRef: string): Promise<{
+      message: string;
+      draftRef: string;
+    }> => {
+      const { data } = await api.post('/auth/send-otp', { draftRef });
+      return data;
+    },
+    getRegistrationDraft: async (ref: string): Promise<Record<string, string>> => {
+      const { data } = await api.get(`/auth/registration-draft/${encodeURIComponent(ref)}`);
+      return data;
+    },
     sendResetOtp: async (payload: { identifier: string }): Promise<{
       message: string;
-      resetOtpToken: string;
+      resetRef: string;
       sentViaEmail: boolean;
       sentViaSMS: boolean;
     }> => {
       const { data } = await api.post('/auth/send-reset-otp', payload);
       return data;
     },
-    verifyResetOtp: async (payload: { resetOtpToken: string; otp: string }): Promise<{
+    verifyResetOtp: async (payload: { resetRef: string; otp: string }): Promise<{
       message: string;
       success: boolean;
+      resetToken: string;
     }> => {
       const { data } = await api.post('/auth/verify-reset-otp', payload);
       return data;
     },
-    resetPassword: async (payload: Record<string, unknown>): Promise<{
+    resetPassword: async (payload: { resetToken: string; newPassword: string }): Promise<{
       message: string;
       success: boolean;
     }> => {

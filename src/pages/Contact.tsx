@@ -167,7 +167,7 @@ const Contact = () => {
             <Card className="overflow-hidden border-border/60 rounded-3xl shadow-card h-[400px] relative z-0">
               <iframe
                 title="NOVA Eye Care Location"
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(clinic?.mapQuery || "AH-1192-7988")}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304")}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
                 width="100%"
                 height="100%"
                 style={{ border: 0, filter: "grayscale(0.2) contrast(1.1) brightness(0.95)" }}
@@ -182,10 +182,10 @@ const Contact = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">Visit Us</div>
-                    <div className="text-sm font-bold text-foreground line-clamp-1">{clinic?.mapQuery || "Kan Royal Filling Station, Abuakwa"}</div>
+                    <div className="text-sm font-bold text-foreground line-clamp-1">{clinic?.address || CLINIC.address}</div>
                   </div>
                 </div>
-                <Button size="default" variant="outline" className="rounded-xl h-11 px-5 pointer-events-auto shadow-sm font-bold border-primary/20 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shrink-0" onClick={() => window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinic?.mapQuery || clinic?.address || CLINIC.address)}`, '_blank')}>
+                <Button size="default" variant="outline" className="rounded-xl h-11 px-5 pointer-events-auto shadow-sm font-bold border-primary/20 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shrink-0" onClick={() => window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304")}`, '_blank')}>
                   Get Directions
                 </Button>
               </div>

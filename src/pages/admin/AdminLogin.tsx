@@ -1,15 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useNavigate } from "react-router-dom";
 import { apiService } from "@/lib/api";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
-import { Eye, EyeOff, Loader2, ShieldCheck, Lock, ArrowLeft } from "lucide-react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
-import authBg from "@/assets/hero.jpeg";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
@@ -20,14 +15,13 @@ const AdminLogin = () => {
 
   useEffect(() => {
     const check = async () => {
-      const token = sessionStorage.getItem('nova_auth_token');
-      if (!token) return;
+      // SEC-02: the session is cookie-based, so probe /auth/me directly.
       try {
         const user = await apiService.auth.getMe();
         if (user && (user.role === "admin" || user.role === "super_admin")) {
           navigate("/admin", { replace: true });
         }
-      } catch (err) {
+      } catch {
         // Token might be invalid, just stay on login
       }
     };
@@ -45,7 +39,6 @@ const AdminLogin = () => {
       if (data.user.role !== "admin" && data.user.role !== "super_admin") {
         apiService.auth.logout();
         toast.error("This account does not have admin access.");
-        setLoading(false);
         return;
       }
       await refresh();
@@ -60,107 +53,87 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950 font-sans relative overflow-hidden p-6">
-      {/* Background Image with Dark Backdrop Filter Overlay */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center opacity-25 pointer-events-none scale-105 filter blur-[2px]"
-        style={{ backgroundImage: `url(${authBg})` }}
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#160d1c] font-sans">
+      {/* Ambient background */}
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-[#4a2144] via-[#2e1533] to-[#120a18]"
+        aria-hidden
       />
-      <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-[8px] pointer-events-none" />
+      {/* Decorative mountain silhouette */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-1/3 bg-[#0c0714]/80"
+        style={{
+          clipPath: "polygon(0% 100%, 0% 55%, 18% 30%, 34% 62%, 52% 22%, 70% 58%, 86% 34%, 100% 66%, 100% 100%)",
+        }}
+        aria-hidden
+      />
 
-      {/* Decorative ambient radial glows using brand colors */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary/20 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-secondary/15 blur-[120px] pointer-events-none" />
-
-      <div className="w-full max-w-md animate-fade-in-up relative z-10">
-        <Card className="p-8 lg:p-10 border border-slate-800/80 rounded-2xl bg-slate-900/85 backdrop-blur-xl shadow-2xl shadow-slate-950/60 relative overflow-hidden group">
-          {/* Top decorative corporate brand gradient line */}
-          <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-primary via-secondary to-muted" />
-
-          <div className="text-center mb-8">
-            <Link to="/" className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800/80 border border-slate-700/60 p-1.5 mb-4 transition-transform hover:scale-105 duration-300">
-              <img src={logo} alt="NOVA Eye Care" className="h-full w-full object-contain rounded-xl" />
-            </Link>
-            
-            <div className="flex justify-center mb-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-bold rounded-full bg-primary/20 text-sky-400 border border-primary/30 tracking-wider uppercase">
-                <ShieldCheck className="h-3.5 w-3.5 animate-pulse text-sky-400" />
-              </span>
+      <div className="relative z-10 flex min-h-screen items-center justify-center p-5 sm:p-8">
+        <div className="w-full max-w-[420px] rounded-3xl border border-white/25 bg-white/10 p-8 shadow-xl backdrop-blur-2xl sm:p-10">
+          <div className="mb-6 flex justify-center">
+            <div className="rounded-xl bg-white px-6 py-3">
+              <img src={logo} alt="NOVA Eye Care" className="h-8 w-auto object-contain" />
             </div>
-
-            <h1 className="text-3xl font-extrabold text-white tracking-tight">Admin Portal</h1>
-            <p className="text-sm text-slate-400 mt-2 font-semibold">
-              Authorized personnel only
-            </p>
           </div>
 
-          <form onSubmit={onSignIn} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="ai-email" className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Admin Email
-              </Label>
-              <Input 
-                id="ai-email" 
-                type="email" 
-                required 
-                autoComplete="email"
-                placeholder="admin@novaeyecare.com" 
-                value={form.email} 
-                onChange={(e) => setForm({ ...form, email: e.target.value })} 
-                className="h-12 rounded-xl bg-slate-950 border-slate-800 focus-visible:ring-primary focus-visible:border-primary text-base font-semibold px-4 transition-all focus:scale-[1.01] text-white placeholder:text-slate-600" 
+          <h1 className="text-center text-3xl font-semibold tracking-tight text-white">Welcome</h1>
+          <p className="mt-2 text-center text-xs font-medium text-white/70">
+            Sign in to the NOVA Eye Care admin console
+          </p>
+
+          <form onSubmit={onSignIn} className="mt-8 space-y-4">
+            <label className="sr-only" htmlFor="admin-email">
+              Email
+            </label>
+            <input
+              id="admin-email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="Email"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              className="h-12 w-full rounded-full border border-white/25 bg-white/15 px-6 text-sm font-medium text-white placeholder:text-white/70 outline-none transition focus:border-white/50 focus:bg-white/20"
+            />
+
+            <label className="sr-only" htmlFor="admin-pw">
+              Password
+            </label>
+            <div className="relative">
+              <input
+                id="admin-pw"
+                type={show ? "text" : "password"}
+                required
+                autoComplete="current-password"
+                placeholder="Password"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                className="h-12 w-full rounded-full border border-white/25 bg-white/15 pl-6 pr-14 text-sm font-medium text-white placeholder:text-white/70 outline-none transition focus:border-white/50 focus:bg-white/20"
               />
+              <button
+                type="button"
+                onClick={() => setShow(!show)}
+                className="absolute right-5 top-1/2 -translate-y-1/2 text-white/70 transition-colors hover:text-white focus:outline-none"
+                aria-label={show ? "Hide password" : "Show password"}
+              >
+                {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
             </div>
 
-            <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <Label htmlFor="ai-pw" className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Password
-                </Label>
-              </div>
-              <div className="relative">
-                <Input 
-                  id="ai-pw" 
-                  type={show ? "text" : "password"} 
-                  required 
-                  autoComplete="current-password"
-                  placeholder="••••••••" 
-                  value={form.password} 
-                  onChange={(e) => setForm({ ...form, password: e.target.value })} 
-                  className="h-12 rounded-xl bg-slate-950 border-slate-800 focus-visible:ring-primary focus-visible:border-primary text-base font-semibold pl-4 pr-12 transition-all focus:scale-[1.01] text-white placeholder:text-slate-600" 
-                />
-                <button 
-                  type="button" 
-                  onClick={() => setShow(!show)} 
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors focus:outline-none"
-                  aria-label={show ? "Hide password" : "Show password"}
-                >
-                  {show ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                </button>
-              </div>
-            </div>
-
-            <Button 
-              type="submit" 
-              className="w-full h-12 rounded-xl font-bold bg-gradient-to-r from-primary to-secondary text-white hover:opacity-95 shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 border-0" 
+            <button
+              type="submit"
               disabled={loading}
+              className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#7f2b4d] text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#6d2440] disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Signing In...
+                  <Loader2 className="h-4 w-4 animate-spin" /> Logging in…
                 </>
               ) : (
-                <>
-                  <Lock className="h-4 w-4" /> Login
-                </>
+                "Login"
               )}
-            </Button>
+            </button>
           </form>
-        </Card>
-        
-        <div className="mt-8 text-center">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-400 hover:text-white transition-colors">
-            <ArrowLeft className="h-4 w-4" /> Return to Main Website
-          </Link>
         </div>
       </div>
     </div>
@@ -168,4 +141,3 @@ const AdminLogin = () => {
 };
 
 export default AdminLogin;
-

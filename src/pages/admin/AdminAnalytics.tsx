@@ -7,7 +7,7 @@ import { apiService, Appointment } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { 
   TrendingUp, Calendar, Users, Activity, BarChart2, 
-  Sparkles, CheckCircle2, Clock, XCircle, AlertCircle, RefreshCw,
+  CheckCircle2, Clock, XCircle, AlertCircle, RefreshCw,
   Loader2, Download, Printer, FileText
 } from "lucide-react";
 import jsPDF from "jspdf";
@@ -466,7 +466,7 @@ const AdminAnalytics = () => {
         </div>
 
         {/* Filters Panel Card */}
-        <Card className="p-6 border shadow-sm bg-white print:hidden">
+        <Card className="p-6 border bg-white print:hidden">
           <div className="flex items-center justify-between mb-4 pb-2 border-b flex-wrap gap-3">
             <span className="text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2">
               <Calendar className="h-4 w-4 text-primary" /> Filter Appointments
@@ -484,7 +484,7 @@ const AdminAnalytics = () => {
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="gap-2 text-xs font-semibold h-8 text-indigo-600 hover:text-indigo-700 border-indigo-200 hover:bg-indigo-50/50"
+                className="gap-2 text-xs font-semibold h-8 text-slate-700 hover:text-slate-800 border-slate-200 hover:bg-slate-50"
                 onClick={exportToExcel}
               >
                 <Download className="h-3.5 w-3.5" /> Export Excel
@@ -492,7 +492,7 @@ const AdminAnalytics = () => {
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="gap-2 text-xs font-semibold h-8 text-emerald-600 hover:text-emerald-700 border-emerald-200 hover:bg-emerald-50/50"
+                className="gap-2 text-xs font-semibold h-8 text-slate-700 hover:text-slate-800 border-slate-200 hover:bg-slate-50"
                 onClick={exportToPDF}
               >
                 <FileText className="h-3.5 w-3.5" /> Export PDF
@@ -621,10 +621,10 @@ const AdminAnalytics = () => {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               
               {/* Card 1: Total Appointments */}
-              <Card className="p-5 border border-border/70 bg-white rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+              <Card className="p-5 border border-border/70 bg-white rounded-xl transition-all flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Filtered Bookings</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/20">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
                     <Activity className="h-4 w-4" />
                   </span>
                 </div>
@@ -635,10 +635,10 @@ const AdminAnalytics = () => {
               </Card>
 
               {/* Card 2: Completed */}
-              <Card className="p-5 border border-border/70 bg-white rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+              <Card className="p-5 border border-border/70 bg-white rounded-xl transition-all flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Completed</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
                     <CheckCircle2 className="h-4 w-4" />
                   </span>
                 </div>
@@ -649,10 +649,10 @@ const AdminAnalytics = () => {
               </Card>
 
               {/* Card 3: Active */}
-              <Card className="p-5 border border-border/70 bg-white rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+              <Card className="p-5 border border-border/70 bg-white rounded-xl transition-all flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Active Bookings</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 border border-amber-500/20">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
                     <Clock className="h-4 w-4" />
                   </span>
                 </div>
@@ -663,10 +663,10 @@ const AdminAnalytics = () => {
               </Card>
 
               {/* Card 4: Cancelled */}
-              <Card className="p-5 border border-border/70 bg-white rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+              <Card className="p-5 border border-border/70 bg-white rounded-xl transition-all flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Cancelled</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/10 text-rose-600 border border-rose-500/20">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 border border-slate-200">
                     <XCircle className="h-4 w-4" />
                   </span>
                 </div>
@@ -677,7 +677,7 @@ const AdminAnalytics = () => {
               </Card>
 
               {/* Card 5: Cancellation Rate */}
-              <Card className="p-5 border border-border/70 bg-white rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+              <Card className="p-5 border border-border/70 bg-white rounded-xl transition-all flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Cancellation Rate</span>
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
@@ -692,7 +692,7 @@ const AdminAnalytics = () => {
             </div>
 
             {total === 0 ? (
-              <Card className="p-12 border shadow-sm text-center bg-white">
+              <Card className="p-12 border text-center bg-white">
                 <BarChart2 className="h-10 w-10 text-slate-300 mx-auto mb-4" />
                 <h3 className="font-bold text-slate-700 text-lg">No Data Matches Filter</h3>
                 <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto">
@@ -704,13 +704,13 @@ const AdminAnalytics = () => {
               <div className="grid gap-6 md:grid-cols-2">
                 
                 {/* Chart 1: Volume Trend */}
-                <Card className="p-6 border bg-white shadow-sm">
+                <Card className="p-6 border bg-white">
                   <div className="flex items-center justify-between mb-6">
                     <div>
                       <h3 className="font-bold text-slate-800 text-sm">Volume Trend Analysis</h3>
                       <p className="text-xs text-muted-foreground">Historical appointment flow over time</p>
                     </div>
-                    <div className="h-8 w-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
+                    <div className="h-8 w-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center border border-slate-200">
                       <TrendingUp className="h-4 w-4" />
                     </div>
                   </div>
@@ -720,13 +720,13 @@ const AdminAnalytics = () => {
                 </Card>
 
                 {/* Chart 2: Status Breakdown */}
-                <Card className="p-6 border bg-white shadow-sm">
+                <Card className="p-6 border bg-white">
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <h3 className="font-bold text-slate-800 text-sm">Status Ratios</h3>
                       <p className="text-xs text-muted-foreground">Visual breakdown of booking states</p>
                     </div>
-                    <div className="h-8 w-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
+                    <div className="h-8 w-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center border border-slate-200">
                       <CheckCircle2 className="h-4 w-4" />
                     </div>
                   </div>
@@ -761,13 +761,13 @@ const AdminAnalytics = () => {
                 </Card>
 
                 {/* Chart 3: Service Popularity */}
-                <Card className="p-6 border bg-white shadow-sm">
+                <Card className="p-6 border bg-white">
                   <div className="flex items-center justify-between mb-6">
                     <div>
                       <h3 className="font-bold text-slate-800 text-sm">Services Breakdown</h3>
                       <p className="text-xs text-muted-foreground">Visits per ocular care category</p>
                     </div>
-                    <div className="h-8 w-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center border border-sky-100">
+                    <div className="h-8 w-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center border border-slate-200">
                       <BarChart2 className="h-4 w-4" />
                     </div>
                   </div>
@@ -787,13 +787,13 @@ const AdminAnalytics = () => {
                 </Card>
 
                 {/* Chart 4: Doctor Workload */}
-                <Card className="p-6 border bg-white shadow-sm">
+                <Card className="p-6 border bg-white">
                   <div className="flex items-center justify-between mb-6">
                     <div>
                       <h3 className="font-bold text-slate-800 text-sm">Staff Workload Distribution</h3>
                       <p className="text-xs text-muted-foreground">Appointments assigned per physician</p>
                     </div>
-                    <div className="h-8 w-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100">
+                    <div className="h-8 w-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center border border-slate-200">
                       <Users className="h-4 w-4" />
                     </div>
                   </div>

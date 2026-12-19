@@ -106,6 +106,8 @@ const Home = () => {
                           src={sImage}
                           alt={s.name}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                          decoding="async"
                           onError={(e) => { e.currentTarget.src = "/placeholder.svg"; }}
                         />
                         <div className="absolute inset-0 bg-slate-950/5 group-hover:bg-slate-950/0 transition-colors duration-300" />
@@ -157,9 +159,9 @@ const Home = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <span className="text-primary font-bold text-sm uppercase tracking-wider mb-4 block">Visit Us</span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Located inside Kan Royal Filling Station, Abuakwa</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Find Us in Abuakwa, Kumasi</h2>
             <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-              Our modern facility is conveniently situated on GE20 Dolores St (GPS address: AH-1192-7988).
+              Our modern facility is conveniently located at {clinic?.address || CLINIC.address}.
             </p>
 
             <div className="space-y-6">
@@ -195,7 +197,7 @@ const Home = () => {
           <div className="h-[400px] rounded-xl overflow-hidden border border-slate-200">
             <iframe
               title="Location"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(clinic?.mapQuery || "AH-1192-7988")}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304")}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
               width="100%"
               height="100%"
               style={{ border: 0 }}

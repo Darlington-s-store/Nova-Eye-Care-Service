@@ -31,7 +31,7 @@ import {
   Eye,
   FileText,
   Globe,
-  Sparkles,
+  Star,
   Copy,
   ChevronRight,
   Info,
@@ -120,62 +120,62 @@ export default function AdminMonitoring() {
     switch (action) {
       // Auth & Security
       case "LOGIN_SUCCESS":
-        return <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 gap-1"><Lock className="w-3 h-3" /> Login Success</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Lock className="w-3 h-3 text-slate-600" /> Login Success</Badge>;
       case "LOGIN_FAILED":
       case "LOGIN_FAILED_UNKNOWN_USER":
-        return <Badge className="bg-amber-50 text-amber-700 border-amber-200 gap-1"><AlertTriangle className="w-3 h-3" /> Failed Login</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><AlertTriangle className="w-3 h-3 text-slate-600" /> Failed Login</Badge>;
       case "ACCOUNT_LOCKED":
       case "LOGIN_BLOCKED_LOCKED":
-        return <Badge className="bg-red-50 text-red-700 border-red-200 gap-1"><ShieldAlert className="w-3 h-3" /> Account Locked</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><ShieldAlert className="w-3 h-3 text-slate-600" /> Account Locked</Badge>;
       case "ACCOUNT_UNLOCKED":
-        return <Badge className="bg-blue-50 text-blue-700 border-blue-200 gap-1"><Unlock className="w-3 h-3" /> Account Unlocked</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Unlock className="w-3 h-3 text-slate-600" /> Account Unlocked</Badge>;
       case "ROLE_CHANGED":
-        return <Badge className="bg-purple-50 text-purple-700 border-purple-200 gap-1"><ShieldCheck className="w-3 h-3" /> Role Modified</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><ShieldCheck className="w-3 h-3 text-slate-600" /> Role Modified</Badge>;
       case "REGISTER_SUCCESS":
-        return <Badge className="bg-teal-50 text-teal-700 border-teal-200 gap-1"><UserCheck className="w-3 h-3" /> Registered Account</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><UserCheck className="w-3 h-3 text-slate-600" /> Registered Account</Badge>;
 
       // Appointments
       case "APPOINTMENT_BOOKED":
-        return <Badge className="bg-emerald-100 text-emerald-800 border-emerald-300 gap-1"><Calendar className="w-3 h-3 text-emerald-600" /> Booked Appointment</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Calendar className="w-3 h-3 text-slate-600" /> Booked Appointment</Badge>;
       case "APPOINTMENT_UPDATED":
-        return <Badge className="bg-sky-50 text-sky-700 border-sky-200 gap-1"><Calendar className="w-3 h-3 text-sky-600" /> Updated Appointment</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Calendar className="w-3 h-3 text-slate-600" /> Updated Appointment</Badge>;
       case "APPOINTMENT_STATUS_UPDATED":
-        return <Badge className="bg-indigo-50 text-indigo-700 border-indigo-200 gap-1"><Calendar className="w-3 h-3 text-indigo-600" /> Status Changed</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Calendar className="w-3 h-3 text-slate-600" /> Status Changed</Badge>;
       case "APPOINTMENT_CANCELLED":
-        return <Badge className="bg-rose-50 text-rose-700 border-rose-200 gap-1"><Calendar className="w-3 h-3 text-rose-600" /> Cancelled Booking</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Calendar className="w-3 h-3 text-slate-600" /> Cancelled Booking</Badge>;
       case "APPOINTMENT_DELETED":
-        return <Badge className="bg-red-50 text-red-700 border-red-200 gap-1"><Calendar className="w-3 h-3 text-red-600" /> Deleted Booking</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Calendar className="w-3 h-3 text-slate-600" /> Deleted Booking</Badge>;
 
       // Clinical & Screenings
       case "EYE_SCREENING_RECORDED":
-        return <Badge className="bg-indigo-100 text-indigo-800 border-indigo-300 gap-1"><Eye className="w-3 h-3 text-indigo-600" /> Screening Recorded</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Eye className="w-3 h-3 text-slate-600" /> Screening Recorded</Badge>;
       case "EYE_SCREENING_UPDATED":
-        return <Badge className="bg-indigo-50 text-indigo-700 border-indigo-200 gap-1"><Eye className="w-3 h-3 text-indigo-600" /> Screening Updated</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Eye className="w-3 h-3 text-slate-600" /> Screening Updated</Badge>;
       case "MEDICAL_HISTORY_UPDATED":
-        return <Badge className="bg-teal-50 text-teal-700 border-teal-200 gap-1"><FileText className="w-3 h-3 text-teal-600" /> Medical History</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><FileText className="w-3 h-3 text-slate-600" /> Medical History</Badge>;
 
       // Reviews
       case "REVIEW_SUBMITTED":
-        return <Badge className="bg-amber-50 text-amber-700 border-amber-200 gap-1"><Sparkles className="w-3 h-3 text-amber-600" /> Review Submitted</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Star className="w-3 h-3 text-slate-600" /> Review Submitted</Badge>;
       case "REVIEW_APPROVED":
-        return <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 gap-1"><Sparkles className="w-3 h-3 text-emerald-600" /> Review Approved</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Star className="w-3 h-3 text-slate-600" /> Review Approved</Badge>;
       case "REVIEW_REJECTED":
-        return <Badge className="bg-slate-50 text-slate-700 border-slate-200 gap-1"><Sparkles className="w-3 h-3 text-slate-400" /> Review Rejected</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Star className="w-3 h-3 text-slate-600" /> Review Rejected</Badge>;
       case "REVIEW_DELETED":
-        return <Badge className="bg-rose-50 text-rose-700 border-rose-200 gap-1"><Sparkles className="w-3 h-3 text-rose-600" /> Review Deleted</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Star className="w-3 h-3 text-slate-600" /> Review Deleted</Badge>;
 
       // Communications & Admin
       case "SMS_BROADCAST":
       case "SMS_SENT":
-        return <Badge className="bg-violet-50 text-violet-700 border-violet-200 gap-1"><MessageSquare className="w-3 h-3 text-violet-600" /> SMS Dispatched</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><MessageSquare className="w-3 h-3 text-slate-600" /> SMS Dispatched</Badge>;
       case "UPDATE_CMS_CONTENT":
-        return <Badge className="bg-slate-100 text-slate-800 border-slate-300 gap-1"><FileText className="w-3 h-3 text-slate-600" /> Website Content</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><FileText className="w-3 h-3 text-slate-600" /> Website Content</Badge>;
       case "ADMIN_USER_CREATED":
-        return <Badge className="bg-cyan-50 text-cyan-700 border-cyan-200 gap-1"><Users className="w-3 h-3" /> Admin Created</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Users className="w-3 h-3 text-slate-600" /> Admin Created</Badge>;
       case "ADMIN_PASSWORD_RESET":
-        return <Badge className="bg-orange-50 text-orange-700 border-orange-200 gap-1"><Lock className="w-3 h-3" /> Password Reset</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Lock className="w-3 h-3 text-slate-600" /> Password Reset</Badge>;
       case "PAGE_VIEW":
-        return <Badge className="bg-zinc-100 text-zinc-700 border-zinc-300 gap-1"><Globe className="w-3 h-3 text-zinc-500" /> Page Visit</Badge>;
+        return <Badge className="bg-slate-100 text-slate-700 border-slate-200 gap-1"><Globe className="w-3 h-3 text-slate-600" /> Page Visit</Badge>;
 
       default:
         return <Badge variant="outline">{action}</Badge>;
@@ -209,11 +209,11 @@ export default function AdminMonitoring() {
     >
       <div className="space-y-6 pb-12">
         {/* Top Control Bar */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-border/70 shadow-sm">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-border/70">
           <div className="flex items-center gap-3">
             <div className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-slate-500"></span>
             </div>
             <div>
               <p className="text-sm font-semibold text-slate-900 flex items-center gap-2">
@@ -248,11 +248,11 @@ export default function AdminMonitoring() {
             {metrics.security.alerts.map((alert, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-3 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 shadow-sm"
+                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-700"
               >
-                <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0" />
+                <AlertTriangle className="h-5 w-5 text-slate-600 shrink-0" />
                 <div className="text-sm font-medium flex-1">{alert.message}</div>
-                <Badge className="bg-amber-600 text-white text-xs">Security Notice</Badge>
+                <Badge className="bg-slate-700 text-white text-xs">Security Notice</Badge>
               </div>
             ))}
           </div>
@@ -261,7 +261,7 @@ export default function AdminMonitoring() {
         {/* Key Telemetry Metrics Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Uptime & Node Engine */}
-          <Card className="rounded-xl border border-border/70 shadow-sm hover:shadow transition-shadow">
+          <Card className="rounded-xl border border-border/70">
             <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Server Uptime</span>
               <Clock className="h-4 w-4 text-primary" />
@@ -277,10 +277,10 @@ export default function AdminMonitoring() {
           </Card>
 
           {/* Database Roundtrip Latency */}
-          <Card className="rounded-xl border border-border/70 shadow-sm hover:shadow transition-shadow">
+          <Card className="rounded-xl border border-border/70">
             <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Database Latency</span>
-              <Database className="h-4 w-4 text-emerald-600" />
+              <Database className="h-4 w-4 text-slate-600" />
             </CardHeader>
             <CardContent className="p-4 pt-0">
               <div className="flex items-baseline gap-2">
@@ -290,8 +290,8 @@ export default function AdminMonitoring() {
                 <Badge
                   className={`text-[10px] font-semibold ${
                     (metrics?.database.latencyMs || 0) < 300
-                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                      : "bg-amber-50 text-amber-700 border-amber-200"
+                      ? "bg-slate-100 text-slate-700 border-slate-200"
+                      : "bg-slate-100 text-slate-700 border-slate-200"
                   }`}
                 >
                   {(metrics?.database.latencyMs || 0) < 300 ? "Optimal" : "Normal"}
@@ -304,10 +304,10 @@ export default function AdminMonitoring() {
           </Card>
 
           {/* Node Process Memory (RSS & Heap) */}
-          <Card className="rounded-xl border border-border/70 shadow-sm hover:shadow transition-shadow">
+          <Card className="rounded-xl border border-border/70">
             <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Memory Footprint</span>
-              <HardDrive className="h-4 w-4 text-indigo-600" />
+              <HardDrive className="h-4 w-4 text-slate-600" />
             </CardHeader>
             <CardContent className="p-4 pt-0">
               <div className="text-2xl font-black text-slate-900">
@@ -315,7 +315,7 @@ export default function AdminMonitoring() {
               </div>
               <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
                 <div
-                  className="bg-indigo-600 h-1.5 rounded-full"
+                  className="bg-slate-500 h-1.5 rounded-full"
                   style={{ width: `${Math.min(100, parseFloat(metrics?.system.memory.heapUtilizationPercent || "50"))}%` }}
                 />
               </div>
@@ -326,14 +326,14 @@ export default function AdminMonitoring() {
           </Card>
 
           {/* Locked Accounts & Brute Force Guard */}
-          <Card className="rounded-xl border border-border/70 shadow-sm hover:shadow transition-shadow">
+          <Card className="rounded-xl border border-border/70">
             <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Security Guard</span>
-              <ShieldAlert className="h-4 w-4 text-rose-600" />
+              <ShieldAlert className="h-4 w-4 text-slate-600" />
             </CardHeader>
             <CardContent className="p-4 pt-0">
               <div className="flex items-baseline gap-2">
-                <span className={`text-2xl font-black ${(metrics?.security.lockedAccountsCount || 0) > 0 ? "text-rose-600" : "text-slate-900"}`}>
+                <span className={`text-2xl font-black ${(metrics?.security.lockedAccountsCount || 0) > 0 ? "text-slate-700" : "text-slate-900"}`}>
                   {metrics?.security.lockedAccountsCount || 0}
                 </span>
                 <span className="text-xs font-medium text-muted-foreground">Locked Out</span>
@@ -346,7 +346,7 @@ export default function AdminMonitoring() {
         </div>
 
         {/* Infrastructure & Third-Party Service Health */}
-        <Card className="rounded-xl border border-border/70 shadow-sm">
+        <Card className="rounded-xl border border-border/70">
           <CardHeader className="p-5 pb-3 border-b border-slate-100">
             <CardTitle className="text-base font-bold flex items-center gap-2">
               <Activity className="h-4 w-4 text-primary" /> Integrated Services & Health Status
@@ -361,13 +361,13 @@ export default function AdminMonitoring() {
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <Database className="h-5 w-5 text-emerald-600" />
+                    <Database className="h-5 w-5 text-slate-600" />
                     <div>
                       <h4 className="text-sm font-bold text-slate-900">PostgreSQL Cloud DB</h4>
                       <p className="text-xs text-muted-foreground">Neon Serverless (Frankfurt)</p>
                     </div>
                   </div>
-                  <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs">
+                  <Badge className="bg-slate-100 text-slate-700 border-slate-200 text-xs">
                     Connected
                   </Badge>
                 </div>
@@ -381,17 +381,17 @@ export default function AdminMonitoring() {
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <MessageSquare className="h-5 w-5 text-blue-600" />
+                    <MessageSquare className="h-5 w-5 text-slate-600" />
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900">Arkesel SMS Gateway</h4>
-                      <p className="text-xs text-muted-foreground">Sender: {metrics?.providers.sms.senderId || "NovaEyeCare"}</p>
+                      <h4 className="text-sm font-bold text-slate-900">SMSOnlineGH Gateway</h4>
+                      <p className="text-xs text-muted-foreground">Sender: {metrics?.providers.sms.senderId || "NovaCare"}</p>
                     </div>
                   </div>
                   <Badge
                     className={
                       metrics?.providers.sms.status === "configured"
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-200 text-xs"
-                        : "bg-blue-50 text-blue-700 border-blue-200 text-xs"
+                        ? "bg-slate-100 text-slate-700 border-slate-200 text-xs"
+                        : "bg-slate-100 text-slate-700 border-slate-200 text-xs"
                     }
                   >
                     {metrics?.providers.sms.status === "configured" ? "Active" : "Simulation Ready"}
@@ -407,17 +407,17 @@ export default function AdminMonitoring() {
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <Mail className="h-5 w-5 text-purple-600" />
+                    <Mail className="h-5 w-5 text-slate-600" />
                     <div>
                       <h4 className="text-sm font-bold text-slate-900">Email Dispatcher</h4>
-                      <p className="text-xs text-muted-foreground">Nodemailer SMTP</p>
+                      <p className="text-xs text-muted-foreground">Resend API</p>
                     </div>
                   </div>
                   <Badge
                     className={
                       metrics?.providers.email.status === "configured"
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-200 text-xs"
-                        : "bg-blue-50 text-blue-700 border-blue-200 text-xs"
+                        ? "bg-slate-100 text-slate-700 border-slate-200 text-xs"
+                        : "bg-slate-100 text-slate-700 border-slate-200 text-xs"
                     }
                   >
                     {metrics?.providers.email.status === "configured" ? "Active" : "Fallback Mode"}
@@ -425,7 +425,7 @@ export default function AdminMonitoring() {
                 </div>
                 <div className="text-xs text-muted-foreground pt-2 border-t border-slate-200/60 flex justify-between">
                   <span>OTP & Notifications</span>
-                  <span>TLS Encrypted</span>
+                  <span>HTTPS API</span>
                 </div>
               </div>
             </div>
@@ -433,11 +433,11 @@ export default function AdminMonitoring() {
         </Card>
 
         {/* Account Lockout & Brute-Force Management */}
-        <Card className="rounded-xl border border-border/70 shadow-sm">
+        <Card className="rounded-xl border border-border/70">
           <CardHeader className="p-5 pb-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <CardTitle className="text-base font-bold flex items-center gap-2 text-slate-900">
-                <Lock className="h-4 w-4 text-rose-600" /> Account Lockouts & Failed Attempts
+                <Lock className="h-4 w-4 text-slate-600" /> Account Lockouts & Failed Attempts
               </CardTitle>
               <CardDescription className="text-xs">
                 Accounts are automatically locked for 15 minutes after 5 failed password attempts. Administrators can manually unlock accounts immediately.
@@ -465,7 +465,7 @@ export default function AdminMonitoring() {
           <CardContent className="p-5">
             {lockedUsers.length === 0 ? (
               <div className="p-8 text-center text-muted-foreground bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
-                <CheckCircle2 className="h-8 w-8 text-emerald-500 mx-auto mb-2 opacity-80" />
+                <CheckCircle2 className="h-8 w-8 text-slate-500 mx-auto mb-2 opacity-80" />
                 <p className="text-sm font-semibold text-slate-800">All Patient & Staff Accounts Secure</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
                   No accounts are currently locked or experiencing repeated failed login attempts.
@@ -499,17 +499,17 @@ export default function AdminMonitoring() {
                             </Badge>
                           </td>
                           <td className="p-3 font-semibold">
-                            <span className={u.failedAttempts >= 5 ? "text-rose-600 font-bold" : "text-amber-600"}>
+                            <span className={u.failedAttempts >= 5 ? "text-slate-700 font-bold" : "text-slate-600"}>
                               {u.failedAttempts} / 5
                             </span>
                           </td>
                           <td className="p-3">
                             {isCurrentlyLocked ? (
-                              <Badge className="bg-rose-50 text-rose-700 border-rose-200 flex items-center gap-1 w-fit">
+                              <Badge className="bg-slate-100 text-slate-700 border-slate-200 flex items-center gap-1 w-fit">
                                 <Lock className="h-3 w-3" /> Locked Out
                               </Badge>
                             ) : (
-                              <Badge className="bg-amber-50 text-amber-700 border-amber-200">
+                              <Badge className="bg-slate-100 text-slate-700 border-slate-200">
                                 Warning Level
                               </Badge>
                             )}
@@ -523,7 +523,7 @@ export default function AdminMonitoring() {
                               variant="outline"
                               onClick={() => handleUnlockUser(u.id, u.email)}
                               disabled={unlocking}
-                              className="h-8 text-xs gap-1.5 rounded-lg border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                              className="h-8 text-xs gap-1.5 rounded-lg border-slate-300 text-slate-700 hover:bg-slate-50"
                             >
                               <Unlock className="h-3 w-3" /> Unlock Now
                             </Button>
@@ -539,7 +539,7 @@ export default function AdminMonitoring() {
         </Card>
 
         {/* Comprehensive User Activity & Security Audit Monitoring Center */}
-        <Card className="rounded-xl border border-border/70 shadow-sm overflow-hidden">
+        <Card className="rounded-xl border border-border/70 overflow-hidden">
           <CardHeader className="p-5 pb-4 border-b border-slate-100 bg-slate-50/50">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
@@ -606,7 +606,7 @@ export default function AdminMonitoring() {
                 { id: "appointments", label: "Appointments", icon: Calendar },
                 { id: "clinical", label: "Screenings & EHR", icon: Eye },
                 { id: "auth", label: "Auth & Security", icon: Lock },
-                { id: "reviews", label: "Reviews", icon: Sparkles },
+                { id: "reviews", label: "Reviews", icon: Star },
                 { id: "sms", label: "SMS Alerts", icon: MessageSquare },
                 { id: "admin", label: "Admin Operations", icon: ShieldCheck },
                 { id: "portal", label: "Portal Visits", icon: Globe }
@@ -619,7 +619,7 @@ export default function AdminMonitoring() {
                     onClick={() => setCategoryFilter(cat.id)}
                     className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full transition-all ${
                       isSelected
-                        ? "bg-primary text-primary-foreground shadow-sm"
+                        ? "bg-primary text-primary-foreground"
                         : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100/70"
                     }`}
                   >
@@ -635,7 +635,7 @@ export default function AdminMonitoring() {
           {selectedUserObj && (
             <div className="bg-primary/5 border-b border-primary/20 px-5 py-3 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="h-8 w-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">
+                <div className="h-8 w-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-xs">
                   {selectedUserObj.fullName ? selectedUserObj.fullName[0].toUpperCase() : "U"}
                 </div>
                 <div>
@@ -733,7 +733,7 @@ export default function AdminMonitoring() {
                               <div className="font-semibold text-slate-900 flex items-center gap-1.5">
                                 {log.fullName || log.email || "System Service"}
                                 {log.role === "super_admin" && (
-                                  <Badge className="bg-amber-500/15 text-amber-700 text-[9px] py-0 px-1 font-bold">
+                                  <Badge className="bg-slate-100 text-slate-700 text-[9px] py-0 px-1 font-bold">
                                     Boss
                                   </Badge>
                                 )}
@@ -849,7 +849,7 @@ export default function AdminMonitoring() {
                       <Copy className="h-3 w-3" /> Copy JSON
                     </Button>
                   </div>
-                  <pre className="p-3.5 bg-slate-950 text-emerald-400 font-mono text-xs rounded-xl overflow-x-auto max-h-60 border border-slate-800">
+                  <pre className="p-3.5 bg-slate-950 text-slate-300 font-mono text-xs rounded-xl overflow-x-auto max-h-60 border border-slate-800">
                     {typeof inspectLog.details === "object"
                       ? JSON.stringify(inspectLog.details, null, 2)
                       : String(inspectLog.details)}

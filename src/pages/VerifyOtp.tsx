@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { apiService } from "@/lib/api";
+import { apiService, AUTH_STORAGE_KEYS, clearAuthFlowStorage } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { Loader2, ArrowLeft, ShieldCheck, Mail, CalendarCheck, CheckCircle2, AlertCircle, Smartphone } from "lucide-react";
@@ -17,32 +17,33 @@ const VerifyOtp = () => {
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const [otp, setOtp] = useState("");
-  // Data retrieved from session storage
+  // The browser only ever holds an opaque server-side draft reference (SEC-01).
+  const [draftRef, setDraftRef] = useState("");
   const [signupData, setSignupData] = useState<Record<string, string> | null>(null);
-  const [otpToken, setOtpToken] = useState("");
 
   // Timer state (10 minutes = 600 seconds)
   const [timeLeft, setTimeLeft] = useState(600);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Load registration data on mount
+  // Load registration draft on mount
   useEffect(() => {
-    const dataStr = sessionStorage.getItem("signup_data");
-    const token = sessionStorage.getItem("signup_otp_token");
+    const ref = sessionStorage.getItem(AUTH_STORAGE_KEYS.signupDraftRef);
 
-    if (!dataStr || !token) {
+    if (!ref) {
       toast.error("Registration session expired. Please sign up again.");
       navigate("/signup");
       return;
     }
+    setDraftRef(ref);
 
-    try {
-      setSignupData(JSON.parse(dataStr));
-      setOtpToken(token);
-    } catch (e) {
-      toast.error("Invalid registration session.");
-      navigate("/signup");
-    }
+    // Fetch the non-sensitive draft summary (phone/email) purely for display.
+    apiService.auth.getRegistrationDraft(ref)
+      .then((draft) => setSignupData(draft))
+      .catch(() => {
+        toast.error("Registration session expired. Please sign up again.");
+        clearAuthFlowStorage();
+        navigate("/signup");
+      });
 
     // Start timer
     timerRef.current = setInterval(() => {
@@ -67,16 +68,15 @@ const VerifyOtp = () => {
   };
 
   const handleResendOtp = async () => {
-    if (!signupData) return;
+    if (!draftRef) return;
     setResending(true);
     try {
-      const res = await apiService.auth.sendOtp({
-        email: signupData.email,
-        phone: signupData.phone
-      });
-      setOtpToken(res.otpToken);
-      sessionStorage.setItem("signup_otp_token", res.otpToken);
-      
+      const res = await apiService.auth.resendOtp(draftRef);
+      if (res.draftRef && res.draftRef !== draftRef) {
+        setDraftRef(res.draftRef);
+        sessionStorage.setItem(AUTH_STORAGE_KEYS.signupDraftRef, res.draftRef);
+      }
+
       toast.success("A new verification code has been sent via SMS!");
       setTimeLeft(600); // Reset timer
       
@@ -102,25 +102,20 @@ const VerifyOtp = () => {
 
   const onVerify = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (!signupData || !otpToken) return;
+    if (!draftRef) return;
     if (!otp || otp.length < 6) {
       return toast.error("Please enter the 6-digit verification code.");
     }
     setLoading(true);
 
     try {
-      await apiService.auth.register({
-        ...signupData,
-        otp: otp,
-        otpToken: otpToken
-      });
+      await apiService.auth.register({ draftRef, otp });
       await refresh();
       sessionStorage.setItem("nova_just_registered", "true");
       toast.success("Account created successfully! Welcome to NOVA Eye Care.");
       
-      // Clean up session storage
-      sessionStorage.removeItem("signup_data");
-      sessionStorage.removeItem("signup_otp_token");
+      // Clean up any auth-flow references
+      clearAuthFlowStorage();
       
       const redirectTarget = sessionStorage.getItem("nova_redirect_after_auth");
       sessionStorage.removeItem("nova_redirect_after_auth");
@@ -135,11 +130,8 @@ const VerifyOtp = () => {
   };
 
   const handleGoBack = () => {
-    // Save signup data in session storage before going back so Auth.tsx can prefill it
-    if (signupData) {
-      sessionStorage.setItem("signup_data", JSON.stringify(signupData));
-    }
-    navigate("/signup");
+    // Hand the draft reference back so Signup can restore the previously entered details.
+    navigate("/signup", { state: { restoreDraftRef: draftRef } });
   };
 
   if (!signupData) return null;

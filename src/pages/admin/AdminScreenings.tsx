@@ -190,7 +190,7 @@ export default function AdminScreenings() {
               placeholder="Search by patient name or diagnosis..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 h-11 rounded-xl border-border/40 shadow-sm focus:ring-primary/20"
+              className="pl-10 h-11 rounded-xl border-border/40 focus:ring-primary/20"
             />
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground opacity-50 group-focus-within:text-primary transition-colors" />
           </div>
@@ -273,7 +273,7 @@ export default function AdminScreenings() {
         </div>
 
         {/* Screening Table */}
-        <Card className="rounded-xl border shadow-sm overflow-hidden">
+        <Card className="rounded-xl border overflow-hidden">
           {loading ? (
             <div className="p-20 flex flex-col items-center gap-4">
               <Loader2 className="h-10 w-10 animate-spin text-primary opacity-50" />
@@ -306,7 +306,7 @@ export default function AdminScreenings() {
                     <tr key={s.id} className="hover:bg-primary/[0.02] transition-colors group">
                       <td className="px-6 py-5">
                         <div className="flex items-center gap-3">
-                          <div className="h-9 w-9 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold text-xs"><User className="h-4 w-4" /></div>
+                          <div className="h-9 w-9 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 font-bold text-xs"><User className="h-4 w-4" /></div>
                           <span className="font-bold text-foreground">{s.patientName}</span>
                         </div>
                       </td>
@@ -321,7 +321,7 @@ export default function AdminScreenings() {
                         </div>
                       </td>
                       <td className="px-6 py-5">
-                        <Badge className={`${s.isVisibleToPatient ? 'bg-green-500/10 text-green-600' : 'bg-amber-500/10 text-amber-600'} border-0 px-3`}>
+                        <Badge className={`${s.isVisibleToPatient ? 'bg-slate-100 text-slate-600' : 'bg-slate-100 text-slate-600'} border-0 px-3`}>
                           {s.isVisibleToPatient ? 'Patient Visible' : 'Internal Only'}
                         </Badge>
                       </td>

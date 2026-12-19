@@ -101,10 +101,10 @@ const ReviewCard = ({ r, approved, onApprove, onUnapprove, onRemove }: {
           <p className="font-semibold">{r.authorName}</p>
           <div className="flex">
             {[1, 2, 3, 4, 5].map((i) => (
-              <Star key={i} className={`h-3.5 w-3.5 ${i <= r.rating ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground/30"}`} />
+              <Star key={i} className={`h-3.5 w-3.5 ${i <= r.rating ? "fill-slate-400 text-slate-400" : "text-muted-foreground/30"}`} />
             ))}
           </div>
-          {approved && <Badge variant="secondary" className="bg-green-100 text-green-900">Published</Badge>}
+          {approved && <Badge variant="secondary" className="bg-slate-100 text-slate-700">Published</Badge>}
         </div>
         <p className="text-sm text-foreground/85 mb-1">{r.content}</p>
         <p className="text-xs text-muted-foreground">{new Date(r.createdAt).toLocaleString("en-GB")}</p>

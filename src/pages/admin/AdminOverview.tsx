@@ -8,7 +8,7 @@ import { apiService, AdminStats } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { 
   CalendarDays, Star, Users, Clock, ArrowRight, Loader2, 
-  Activity, TrendingUp, Sparkles, DollarSign, BarChart2,
+  Activity, TrendingUp, DollarSign, BarChart2,
   LayoutGrid, BookOpen, ChevronRight
 } from "lucide-react";
 import {
@@ -61,28 +61,28 @@ const AdminOverview = () => {
       value: stats?.summary.totalAppointments, 
       icon: CalendarDays, 
       link: "/admin/appointments",
-      accent: "text-primary bg-primary/10 border-primary/20"
+      accent: "text-slate-600 bg-slate-100 border-slate-200"
     },
     { 
       label: "Pending requests", 
       value: stats?.summary.pendingAppointments, 
       icon: Clock, 
       link: "/admin/appointments?status=pending",
-      accent: "text-amber-600 bg-amber-500/10 border-amber-500/20"
+      accent: "text-slate-600 bg-slate-100 border-slate-200"
     },
     { 
       label: "Today's bookings", 
       value: stats?.summary.todayAppointments, 
       icon: CalendarDays, 
       link: "/admin/appointments",
-      accent: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20"
+      accent: "text-slate-600 bg-slate-100 border-slate-200"
     },
     { 
       label: "Reviews to approve", 
       value: stats?.summary.pendingReviews, 
       icon: Star, 
       link: "/admin/reviews",
-      accent: "text-indigo-600 bg-indigo-500/10 border-indigo-500/20"
+      accent: "text-slate-600 bg-slate-100 border-slate-200"
     },
     { 
       label: "Registered patients", 
@@ -343,12 +343,12 @@ const AdminOverview = () => {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {cards.map((c) => (
               <Link key={c.label} to={c.link} className="group">
-                <Card className="p-5 border border-border/70 hover:border-primary/40 transition-all h-full bg-white rounded-xl shadow-sm hover:shadow-md">
+                <Card className="p-5 border border-border/70 hover:border-primary/40 transition-all h-full bg-white rounded-xl">
                   <div className="flex items-center justify-between mb-3">
                     <span className={cn("flex h-9 w-9 items-center justify-center rounded-lg border", c.accent)}>
                       <c.icon className="h-4 w-4" />
                     </span>
-                    <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                    <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-primary transition-all" />
                   </div>
                   <p className="text-2xl font-black text-slate-900">{c.value ?? 0}</p>
                   <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">{c.label}</p>
@@ -364,7 +364,7 @@ const AdminOverview = () => {
                 <h2 className="font-bold text-slate-800 text-base flex items-center gap-2">
                   <TrendingUp className="h-5 w-5 text-primary" /> Clinic Analytics
                 </h2>
-                <Badge className="bg-primary-soft text-primary border-primary/20 gap-1.5 py-1 px-3 rounded-full font-bold text-[10px]">
+                <Badge className="bg-slate-100 text-slate-600 border-slate-200 gap-1.5 py-1 px-3 rounded-full font-bold text-[10px]">
                   <Activity className="h-3 w-3 text-primary" /> Live Analytics
                 </Badge>
               </div>
@@ -377,13 +377,13 @@ const AdminOverview = () => {
 
             <div className="grid gap-6 md:grid-cols-2">
               {/* Card 1: Area-style Line Chart */}
-              <Card className="p-6 border shadow-sm">
+              <Card className="p-6 border">
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <h3 className="font-bold text-slate-800 text-sm">Appointment Trends</h3>
                     <p className="text-xs text-muted-foreground">Monthly volume of ocular checkups</p>
                   </div>
-                  <div className="h-8 w-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
                     <Activity className="h-4 w-4" />
                   </div>
                 </div>
@@ -393,13 +393,13 @@ const AdminOverview = () => {
               </Card>
 
               {/* Card 2: Line Chart */}
-              <Card className="p-6 border shadow-sm">
+              <Card className="p-6 border">
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <h3 className="font-bold text-slate-800 text-sm">Revenue Performance</h3>
                     <p className="text-xs text-muted-foreground">Earnings from settled billing invoices</p>
                   </div>
-                  <div className="h-8 w-8 rounded-lg bg-green-50 text-green-600 flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
                     <DollarSign className="h-4 w-4" />
                   </div>
                 </div>
@@ -409,13 +409,13 @@ const AdminOverview = () => {
               </Card>
 
               {/* Card 3: Horizontal Bar Chart */}
-              <Card className="p-6 border shadow-sm">
+              <Card className="p-6 border">
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <h3 className="font-bold text-slate-800 text-sm">Service Popularity</h3>
                     <p className="text-xs text-muted-foreground">Patient distribution across eye treatments</p>
                   </div>
-                  <div className="h-8 w-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
                     <BarChart2 className="h-4 w-4" />
                   </div>
                 </div>
@@ -425,13 +425,13 @@ const AdminOverview = () => {
               </Card>
 
               {/* Card 4: Doughnut Demographics */}
-              <Card className="p-6 border shadow-sm">
+              <Card className="p-6 border">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h3 className="font-bold text-slate-800 text-sm">Patient Demographics</h3>
                     <p className="text-xs text-muted-foreground">Distribution of patient genders</p>
                   </div>
-                  <div className="h-8 w-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
                     <Users className="h-4 w-4" />
                   </div>
                 </div>
@@ -457,7 +457,7 @@ const AdminOverview = () => {
 
           {/* 3. Feed & Quick Actions Section */}
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="p-5 md:p-6 border shadow-sm">
+            <Card className="p-5 md:p-6 border">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-semibold text-lg">Recent appointments</h2>
                 <Button asChild variant="ghost" size="sm">
@@ -490,7 +490,7 @@ const AdminOverview = () => {
                 <Link to="/admin/cms?tab=hero">
                   <Card className="p-4 border hover:bg-muted/30 transition-all group flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="h-10 w-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+                      <div className="h-10 w-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-600">
                         <LayoutGrid className="h-5 w-5" />
                       </div>
                       <div>
@@ -498,13 +498,13 @@ const AdminOverview = () => {
                         <p className="text-[10px] font-bold text-slate-400 uppercase">Change text & background image</p>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                    <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-primary transition-all" />
                   </Card>
                 </Link>
                 <Link to="/admin/chatbot">
                   <Card className="p-4 border hover:bg-muted/30 transition-all group flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="h-10 w-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 group-hover:scale-105 transition-transform">
+                      <div className="h-10 w-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-600">
                         <BookOpen className="h-5 w-5" />
                       </div>
                       <div>
@@ -512,7 +512,7 @@ const AdminOverview = () => {
                         <p className="text-[10px] font-bold text-slate-400 uppercase">Manage common patient questions & answers</p>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
+                    <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-slate-700 transition-all" />
                   </Card>
                 </Link>
               </div>

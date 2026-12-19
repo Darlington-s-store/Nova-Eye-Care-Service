@@ -28,7 +28,6 @@ import {
   FileText,
   Settings2,
   ChevronLeft,
-  User,
   LogOut,
   BarChart2,
   ShieldCheck,
@@ -133,7 +132,15 @@ interface AdminLayoutProps {
 export const AdminLayout = ({ children, title, subtitle }: AdminLayoutProps) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { isSuperAdmin } = useAuth();
+  const { user, isSuperAdmin } = useAuth();
+
+  const initials = (user?.fullName || user?.email || "Administrator")
+    .trim()
+    .split(/\s+/)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
   
   const signOut = () => {
     apiService.auth.logout();
@@ -150,11 +157,15 @@ export const AdminLayout = ({ children, title, subtitle }: AdminLayoutProps) => 
 
         <div className="flex-1 flex flex-col min-w-0">
           {/* Topbar */}
-          <header className="h-16 sticky top-0 z-30 border-b border-border bg-white flex items-center justify-between px-6 shadow-sm">
+          <header className="h-16 sticky top-0 z-30 border-b border-border bg-white flex items-center justify-between px-6">
             <div className="flex items-center gap-4">
               <SidebarTrigger className="h-9 w-9 border border-border rounded-md hover:bg-muted transition-colors" />
               <div className="h-6 w-[1px] bg-border hidden sm:block" />
-              <span className="hidden sm:block text-sm font-medium text-muted-foreground">Nova Eye Care Administration</span>
+              <div className="hidden sm:flex items-center gap-2 text-sm">
+                <span className="font-bold text-slate-900">NOVA Eye Care</span>
+                <span className="text-muted-foreground">/</span>
+                <span className="font-medium text-muted-foreground">Admin Console</span>
+              </div>
             </div>
             
             <div className="flex items-center gap-3">
@@ -162,18 +173,19 @@ export const AdminLayout = ({ children, title, subtitle }: AdminLayoutProps) => 
               
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" className="h-10 px-3 flex items-center gap-2 rounded-lg border-border hover:bg-muted transition-colors">
-                    <User className="h-4 w-4 text-primary" />
-                    {isSuperAdmin ? (
-                      <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-md">
-                        <Shield className="h-3 w-3 text-amber-600" /> Super Admin
+                  <Button variant="outline" className="h-10 pl-1.5 pr-3 flex items-center gap-2.5 rounded-lg border-border hover:bg-muted transition-colors">
+                    <span className="h-7 w-7 rounded-md bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center">
+                      {initials}
+                    </span>
+                    <span className="hidden sm:flex flex-col items-start leading-tight">
+                      <span className="text-xs font-bold text-slate-900">{user?.fullName || "Administrator"}</span>
+                      <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                        {isSuperAdmin ? "Super Admin" : "Administrator"}
                       </span>
-                    ) : (
-                      <span className="hidden sm:block text-sm font-semibold">Administrator</span>
-                    )}
+                    </span>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56 p-1 rounded-lg shadow-lg border-border">
+                <DropdownMenuContent align="end" className="w-56 p-1 rounded-lg border-border">
                   <DropdownMenuLabel className="px-3 py-2 text-xs font-bold text-muted-foreground uppercase">
                     Account Actions
                   </DropdownMenuLabel>
@@ -199,7 +211,7 @@ export const AdminLayout = ({ children, title, subtitle }: AdminLayoutProps) => 
                   <DropdownMenuSeparator className="my-1" />
                   <DropdownMenuItem 
                     onClick={signOut}
-                    className="cursor-pointer focus:bg-red-50 text-red-600 focus:text-red-700 font-medium py-2 px-3 rounded-md flex items-center gap-2"
+                    className="cursor-pointer focus:bg-slate-100 text-slate-700 focus:text-slate-900 font-medium py-2 px-3 rounded-md flex items-center gap-2"
                   >
                     <LogOut className="h-4 w-4" />
                     <span className="text-sm">Log out</span>

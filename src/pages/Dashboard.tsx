@@ -714,8 +714,8 @@ const AppointmentCard = ({ a, onCancel, onReschedule, canManage }: {
           <a
             href={getGoogleCalendarUrl({
               title: `Eye Exam: ${a.service} - Nova Eye Care`,
-              description: `Consultation Type: ${a.appointmentType === 'virtual' ? 'Virtual (Online)' : 'In-Person (Clinic Visit)'}\nDoctor: ${a.doctorName || 'Assigned Optometrist'}\nNotes: ${a.notes || 'None'}\n\nNova Eye Care Clinic\nAbuakwa, Kumasi, Ghana\nPhones: +233 544 172 089 / +233 246 613 184`,
-              location: a.appointmentType === 'virtual' ? 'Online (Zoom/Google Meet link will be sent)' : 'Nova Eye Care Clinic, Abuakwa, Kumasi, Ghana',
+              description: `Consultation Type: ${a.appointmentType === 'virtual' ? 'Virtual (Online)' : 'In-Person (Clinic Visit)'}\nDoctor: ${a.doctorName || 'Assigned Optometrist'}\nNotes: ${a.notes || 'None'}\n\nNova Eye Care Clinic\nM7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi\nPhones: +233 544 172 089 / +233 246 613 184`,
+              location: a.appointmentType === 'virtual' ? 'Online (Zoom/Google Meet link will be sent)' : 'Nova Eye Care Clinic, M7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi',
               startDateStr: a.appointmentDate,
               startTimeStr: a.appointmentTime
             })}

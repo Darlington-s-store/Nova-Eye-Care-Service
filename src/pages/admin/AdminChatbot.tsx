@@ -15,9 +15,9 @@ import {
   Trash2, 
   BookOpen, 
   Edit2, 
-  Sparkles, 
+  ListChecks, 
   Send, 
-  Bot, 
+  MessageSquare, 
   RefreshCw, 
   CheckCircle2, 
   AlertCircle 
@@ -36,7 +36,7 @@ const AdminChatbot = () => {
 
   // Sandbox State
   const [testMessages, setTestMessages] = useState<TestMsg[]>([
-    { role: "assistant", content: "Hello! I am NOVA, your clinical AI concierge. Ask me anything to test how I answer patients." }
+    { role: "assistant", content: "Hello! I am NOVA, your patient assistant. Ask me anything to test how I answer patients." }
   ]);
   const [testInput, setTestInput] = useState("");
   const [testLoading, setTestLoading] = useState(false);
@@ -170,7 +170,7 @@ const AdminChatbot = () => {
       }
     } catch (e) {
       console.error(e);
-      toast.error("Failed to connect to AI assistant endpoint");
+      toast.error("Failed to connect to the assistant");
     } finally {
       setTestLoading(false);
     }
@@ -178,8 +178,8 @@ const AdminChatbot = () => {
 
   return (
     <AdminLayout 
-      title="Chatbot & Clinical AI Knowledge" 
-      subtitle="Manage automated optometric answers and test the Machine Learning patient assistant."
+      title="Chatbot & Knowledge Base" 
+      subtitle="Manage automated optometric answers and test the patient assistant."
     >
       {/* Navigation Tabs */}
       <div className="flex items-center gap-2 mb-6 border-b border-border/70 pb-3">
@@ -187,7 +187,7 @@ const AdminChatbot = () => {
           onClick={() => setActiveTab("kb")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all ${
             activeTab === "kb"
-              ? "bg-primary text-white shadow-sm"
+              ? "bg-primary text-white"
               : "text-muted-foreground hover:text-foreground hover:bg-muted"
           }`}
         >
@@ -197,11 +197,11 @@ const AdminChatbot = () => {
           onClick={() => setActiveTab("sandbox")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all ${
             activeTab === "sandbox"
-              ? "bg-primary text-white shadow-sm"
+              ? "bg-primary text-white"
               : "text-muted-foreground hover:text-foreground hover:bg-muted"
           }`}
         >
-          <Sparkles className="h-4 w-4" /> Live AI Sandbox Simulator
+          <MessageSquare className="h-4 w-4" /> Live Chat Tester
         </button>
       </div>
 
@@ -210,7 +210,7 @@ const AdminChatbot = () => {
           <div className="lg:col-span-2 space-y-3">
             <div className="flex justify-between items-center mb-1">
               <h2 className="font-semibold flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" /> {items.filter(i => i.active).length} Active Entries
+                <CheckCircle2 className="h-4 w-4 text-slate-500" /> {items.filter(i => i.active).length} Active Entries
               </h2>
               <Button size="sm" className="rounded-xl" onClick={() => setEditing({ question: "", answer: "", category: "", active: true })}>
                 <Plus className="h-4 w-4 mr-1.5" /> Add New Entry
@@ -224,13 +224,13 @@ const AdminChatbot = () => {
               </Card>
             ) : (
               items.map((kb) => (
-                <Card key={kb.id} className={`p-4 rounded-2xl transition-all ${!kb.active ? "opacity-60 bg-muted/20" : "hover:border-primary/40 shadow-xs"}`}>
+                <Card key={kb.id} className={`p-4 rounded-2xl transition-all ${!kb.active ? "opacity-60 bg-muted/20" : "hover:border-primary/40"}`}>
                   <div className="flex justify-between gap-3 items-start mb-2">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1 flex-wrap">
                         <p className="font-semibold text-sm text-slate-900 dark:text-slate-100">{kb.question}</p>
                         {kb.category && <Badge variant="secondary" className="rounded-md text-[10px] font-bold uppercase">{kb.category}</Badge>}
-                        {!kb.active && <Badge variant="outline" className="rounded-md text-[10px] font-bold text-amber-600 border-amber-300">Disabled</Badge>}
+                        {!kb.active && <Badge variant="outline" className="rounded-md text-[10px] font-bold text-slate-600 border-slate-200">Disabled</Badge>}
                       </div>
                       <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed whitespace-pre-wrap">{kb.answer}</p>
                     </div>
@@ -250,7 +250,7 @@ const AdminChatbot = () => {
           </div>
 
           <div>
-            <Card className="p-5 sticky top-20 border border-border/70 rounded-2xl shadow-sm">
+            <Card className="p-5 sticky top-20 border border-border/70 rounded-2xl">
               <h3 className="font-bold text-base mb-4 flex items-center gap-2">
                 {editing?.id ? <><Edit2 className="h-4 w-4 text-primary" /> Edit Knowledge Entry</> : editing ? <><Plus className="h-4 w-4 text-primary" /> New Knowledge Entry</> : "Knowledge Base Editor"}
               </h3>
@@ -288,19 +288,19 @@ const AdminChatbot = () => {
           </div>
         </div>
       ) : (
-        /* Live AI Sandbox Simulator */
+        /* Live Chat Tester */
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <Card className="flex flex-col h-[620px] rounded-2xl overflow-hidden border border-border shadow-sm">
+            <Card className="flex flex-col h-[620px] rounded-2xl overflow-hidden border border-border">
               {/* Header */}
               <div className="p-4 bg-muted/40 border-b border-border flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                    <Bot className="h-4 w-4" />
+                  <div className="h-8 w-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
+                    <MessageSquare className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm">Interactive Machine Learning Simulator</h4>
-                    <p className="text-xs text-muted-foreground">Test how the AI assistant reasons with clinical questions in real time.</p>
+                    <h4 className="font-bold text-sm">Interactive Chat Tester</h4>
+                    <p className="text-xs text-muted-foreground">Test how the assistant responds to clinical questions in real time.</p>
                   </div>
                 </div>
                 <Button 
@@ -320,7 +320,7 @@ const AdminChatbot = () => {
                     <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed ${
                       m.role === "user"
                         ? "bg-primary text-white rounded-br-none"
-                        : "bg-card border border-border text-foreground rounded-bl-none shadow-xs whitespace-pre-wrap"
+                        : "bg-card border border-border text-foreground rounded-bl-none whitespace-pre-wrap"
                     }`}>
                       {m.content}
                     </div>
@@ -328,8 +328,8 @@ const AdminChatbot = () => {
                 ))}
                 {testLoading && (
                   <div className="flex justify-start">
-                    <div className="bg-card border border-border rounded-2xl rounded-bl-none px-4 py-2.5 flex items-center gap-2 text-xs text-muted-foreground shadow-xs">
-                      <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" /> Thinking with Machine Learning...
+                    <div className="bg-card border border-border rounded-2xl rounded-bl-none px-4 py-2.5 flex items-center gap-2 text-xs text-muted-foreground">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" /> Thinking...
                     </div>
                   </div>
                 )}
@@ -357,12 +357,12 @@ const AdminChatbot = () => {
           </div>
 
           <div className="space-y-4">
-            <Card className="p-5 rounded-2xl border border-border shadow-xs">
+            <Card className="p-5 rounded-2xl border border-border">
               <h4 className="font-bold text-sm mb-2 flex items-center gap-2 text-primary">
-                <Sparkles className="h-4 w-4" /> Quick Test Scenarios
+                <ListChecks className="h-4 w-4" /> Quick Test Scenarios
               </h4>
               <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
-                Click any of these scenarios to test how the AI clinical triage and RAG database integration handles them:
+                Click any of these scenarios to test how the assistant handles them:
               </p>
               <div className="space-y-2">
                 {[
@@ -383,12 +383,12 @@ const AdminChatbot = () => {
               </div>
             </Card>
 
-            <Card className="p-5 rounded-2xl border border-border/80 shadow-xs bg-muted/20">
+            <Card className="p-5 rounded-2xl border border-border/80 bg-muted/20">
               <h4 className="font-bold text-xs mb-1.5 flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
-                <AlertCircle className="h-4 w-4 text-emerald-500" /> Machine Learning Grounding
+                <AlertCircle className="h-4 w-4 text-slate-500" /> Knowledge Grounding
               </h4>
               <p className="text-[11px] text-muted-foreground leading-relaxed">
-                All patient inquiries are augmented with live database services, prices, clinic opening hours, GPS address, and your active knowledge catalog before being processed by Google Gemini.
+                All patient inquiries are answered using live database services, prices, clinic opening hours, GPS address, and your active knowledge catalog.
               </p>
             </Card>
           </div>

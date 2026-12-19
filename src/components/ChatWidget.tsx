@@ -55,7 +55,7 @@ const INITIAL_GREETINGS: Record<Lang, Msg> = {
   twi: {
     role: "assistant",
     content:
-      "Akwaaba! 👋 Me din de **NOVA**, wo Ani Sohwɛfoɔ wɔ NOVA Eye Care Services wɔ Abuakwa.\n\nƐte sɛn? Wobɛtumi de wo nne akasa akyerɛ me anaa atwerɛ me biribiara a worepɛ afa yɛn **ani nhwehwɛmu**, **DVLA kwan so ani sɔhwɛ**, **boɔ a yɛgye**, **beaeɛ a yɛwɔ**, anaa **w'ani a ɛreyɛ wo ya** ho.",
+      "Akwaaba! 👋 Me din de **NOVA**, wo Ani Sohwɛfoɔ wɔ NOVA Eye Care Services wɔ Abuakwa.\n\nƐte sɛn? Wobɛtumi de wo nne akasa akyerɛ me anaa atwerɛ me biribiara a worepɛ afa yɛn **ani nhwehwɛmu a edi mu**, **DVLA lɔrekafoɔ laseense ani sɔhwɛ**, **boɔ a yɛgye**, **beaeɛ a yɛwɔ**, anaa **w'ani a ɛreyɛ wo ya** ho.",
   },
 };
 
@@ -70,76 +70,104 @@ const QUICK_PROMPTS: Record<Lang, { label: string; query: string }[]> = {
   twi: [
     { label: "Ani Nhwehwɛmu", query: "Ani ho dwumadi bɛn na mowɔ wɔ Nova Eye Care?" },
     { label: "Boɔ a Yɛgye", query: "Ani nhwehwɛmu no, boɔ ahe na mogye?" },
-    { label: "DVLA Ani Sɔhwɛ", query: "Kyerɛ me DVLA laseense ani sɔhwɛ no ho asɛm." },
-    { label: "Abuakwa Beaeɛ", query: "Ɛhe koraa na mo asopiti no wɔ wɔ Abuakwa?" },
-    { label: "Ani Si / Wusiwusi", query: "M'ani so ayɛ me wusiwusi na ɛyɛ me ya, dɛn na menyɛ?" },
+    { label: "DVLA Ani Sɔhwɛ", query: "Kyerɛ me DVLA lɔrekafoɔ laseense ani sɔhwɛ no ho asɛm." },
+    { label: "Abuakwa Beaeɛ", query: "Ɛhe pɛɛ na mo asopiti no wɔ wɔ Abuakwa?" },
+    { label: "Ani Wusiwusi", query: "M'ani so ayɛ me wusiwusi na ɛyɛ me ya, dɛn na menyɛ?" },
   ],
 };
 
 /**
  * Rich phonetic adaptation for speech synthesis engines to pronounce Asante Twi accurately
  */
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const replaceTwiTerm = (text: string, term: string, phonetic: string) => {
+  const letterOrNumber = "\\p{L}\\p{N}_";
+  const pattern = new RegExp(`(^|[^${letterOrNumber}])${escapeRegExp(term)}(?=$|[^${letterOrNumber}])`, "giu");
+
+  return text.replace(pattern, (_match, prefix: string) => `${prefix}${phonetic}`);
+};
+
+const TWI_PHONETIC_TERMS: Array<[term: string, phonetic: string]> = [
+  ["aduasa", "ah-jwah-sah"],
+  ["aduonum", "ah-jwoo-noom"],
+  ["aduonsia", "ah-jwon-see-ah"],
+  ["aduɔson", "ah-jwo-sawn"],
+  ["aduowɔtwe", "ah-jwo-aw-chweh"],
+  ["dɔn", "dawn"],
+  ["Ɛdwoada", "Eh-jwoh-ah-dah"],
+  ["Efiada", "Eh-fee-ah-dah"],
+  ["Memeneda", "Meh-meh-neh-dah"],
+  ["Kwasiada", "Kwah-see-ah-dah"],
+  ["anɔpa", "ah-naw-pah"],
+  ["anwummere", "ahn-woom-meh-reh"],
+  ["awia", "ah-wee-ah"],
+  ["lɔrekafoɔ", "law-reh-kah-faw"],
+  ["lɔre", "law-reh"],
+  ["kusukusu", "koo-soo-koo-soo"],
+  ["wusiwusi", "woo-see-woo-see"],
+  ["pɛtroldwumadibea", "peh-trol-jwoo-mah-dee-bee-ah"],
+  ["animdefoɔ", "ah-neem-deh-faw"],
+  ["nhwehwɛmu", "n-hweh-hweh-moo"],
+  ["nhwehwemu", "n-hweh-hweh-moo"],
+  ["nhyehyɛeɛ", "n-shyeh-shyeh-eh"],
+  ["mmofra", "m-mo-frah"],
+  ["mpaninfoɔ", "m-pah-neen-faw"],
+  ["dwumadi", "jwoo-mah-dee"],
+  ["bɔhyɛ", "baw-shyeh"],
+  ["sohwɛfoɔ", "saw-hweh-faw"],
+  ["sɔhwɛfoɔ", "saw-hweh-faw"],
+  ["sohwɛ", "saw-hweh"],
+  ["sɔhwɛ", "saw-hweh"],
+  ["anifura", "ah-nee-foo-rah"],
+  ["anifurafoɔ", "ah-nee-foo-rah-faw"],
+  ["ahwehwɛ", "ah-hweh-hweh"],
+  ["ayaresabea", "ah-yah-reh-sah-bee-ah"],
+  ["asopiti", "ah-so-pee-tee"],
+  ["laseense", "laa-sen-seh"],
+  ["drayvafoɔ", "dray-vah-faw"],
+  ["ntɛmpa", "n-tem-pah"],
+  ["ntɛm", "n-tem"],
+  ["seesei", "say-say"],
+  ["krado", "krah-doh"],
+  ["Ghana", "Gah-nah"],
+  ["pɛ", "peh"],
+];
+
 function twiToPhoneticTTS(text: string): string {
   let res = text;
 
-  // 1. Currencies & numbers spoken in Twi
+  // 1. Currencies & numbers spoken in pure Twi
   res = res
-    .replace(/GHS\s*30(\.00)?/gi, "cedis aduasa")
-    .replace(/GHS\s*50(\.00)?/gi, "cedis aduonum")
-    .replace(/GHS\s*60(\.00)?/gi, "cedis aduonsia")
-    .replace(/GHS\s*70(\.00)?/gi, "cedis aduɔson")
+    .replace(/GHS\s*30(\.00)?/gi, "sedis aduasa pɛ")
+    .replace(/GHS\s*50(\.00)?/gi, "sedis aduonum pɛ")
+    .replace(/GHS\s*60(\.00)?/gi, "sedis aduonsia pɛ")
+    .replace(/GHS\s*70(\.00)?/gi, "sedis aduɔson pɛ")
+    .replace(/GHS\s*80(\.00)?/gi, "sedis aduowɔtwe pɛ")
     .replace(/GHS\s*(\d+(\.\d+)?)/gi, "$1 Ghana cedis")
-    .replace(/\b0544172089\b/g, "zero five four, four one seven, two zero eight nine")
+    .replace(/\b054\s*417\s*2089\b/g, "zero five four, four one seven, two zero eight nine")
+    .replace(/\b024\s*661\s*3184\b/g, "zero two four, six six one, three one eight four")
     .replace(/\+233\s*54\s*417\s*2089/g, "zero five four, four one seven, two zero eight nine");
 
-  // 2. Twi vowels & digraphs
+  // 2. Specific Twi terms and numbers phonetics
+  res = TWI_PHONETIC_TERMS.reduce(
+    (current, [term, phonetic]) => replaceTwiTerm(current, term, phonetic),
+    res
+  );
+
+  // 3. Twi vowels & digraphs general replacement
   res = res
     .replace(/ɛ/g, "eh")
     .replace(/Ɛ/g, "Eh")
     .replace(/ɔ/g, "aw")
     .replace(/Ɔ/g, "Aw")
-    .replace(/\bky/gi, "ch")
     .replace(/ky/gi, "ch")
-    .replace(/\btw/gi, "chw")
     .replace(/tw/gi, "chw")
-    .replace(/\bdw/gi, "jw")
     .replace(/dw/gi, "jw")
-    .replace(/\bgy/gi, "j")
     .replace(/gy/gi, "j")
-    .replace(/\bhy/gi, "sh")
     .replace(/hy/gi, "sh")
     .replace(/\bnye\b/gi, "nyeh")
     .replace(/\bnyinaa\b/gi, "nyee-naa");
-
-  // 3. Common clinical Akan vocabulary phonetics
-  res = res
-    .replace(/\bakwaaba\b/gi, "ah-kwaa-bah")
-    .replace(/\bmedaase\b/gi, "meh-daa-seh")
-    .replace(/\bnhwehwɛmu\b/gi, "n-hweh-hweh-moo")
-    .replace(/\bnhwehwemu\b/gi, "n-hweh-hweh-moo")
-    .replace(/\bwusiwusi\b/gi, "woo-see-woo-see")
-    .replace(/\babuaakwa\b/gi, "ah-bwah-kwah")
-    .replace(/\babuwakwa\b/gi, "ah-bwah-kwah")
-    .replace(/\babue\b/gi, "ah-boo-eh")
-    .replace(/\bbue\b/gi, "boo-eh")
-    .replace(/\bdɔkota\b/gi, "daw-kaw-tah")
-    .replace(/\bdokota\b/gi, "daw-kaw-tah")
-    .replace(/\basopiti\b/gi, "ah-so-pee-tee")
-    .replace(/\blaseense\b/gi, "laa-sen-seh")
-    .replace(/\bdrayvafoɔ\b/gi, "dray-vah-faw")
-    .replace(/\bsohwɛ\b/gi, "saw-hweh")
-    .replace(/\bsɔhwɛ\b/gi, "saw-hweh")
-    .replace(/\bsohwɛfoɔ\b/gi, "saw-hweh-faw")
-    .replace(/\bsɔhwɛfoɔ\b/gi, "saw-hweh-faw")
-    .replace(/\banifura\b/gi, "ah-nee-foo-rah")
-    .replace(/\banifurafoɔ\b/gi, "ah-nee-foo-rah-faw")
-    .replace(/\bahwehwɛ\b/gi, "ah-hweh-hweh")
-    .replace(/\bayaresabea\b/gi, "ah-yah-reh-sah-bee-ah")
-    .replace(/\bntɛmpa\b/gi, "n-tem-pah")
-    .replace(/\bntɛm\b/gi, "n-tem")
-    .replace(/\bseesei\b/gi, "say-say")
-    .replace(/\bkrado\b/gi, "krah-doh")
-    .replace(/\bGhana\b/gi, "Gah-nah");
 
   return res;
 }
@@ -771,7 +799,7 @@ export const ChatWidget = () => {
               className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/95 hover:bg-slate-800 text-white border border-teal-500/40 shadow-xl hover:shadow-teal-500/20 backdrop-blur-md transition-all font-semibold text-xs cursor-pointer group"
             >
               <div className="relative h-6 w-6 rounded-full overflow-hidden border border-teal-400/80 shrink-0">
-                <img src="/nova-concierge.jpg" alt="NOVA Care Specialist" className="h-full w-full object-cover" />
+                <img src="/nova-concierge.jpg" alt="NOVA Care Specialist" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 <span className="absolute bottom-0 right-0 h-1.5 w-1.5 rounded-full bg-emerald-400" />
               </div>
               <span className="flex items-center gap-1.5 text-teal-300 group-hover:text-teal-200">
@@ -988,6 +1016,8 @@ export const ChatWidget = () => {
                       <img
                         src="/nova-concierge.jpg"
                         alt="NOVA Care Specialist"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full rounded-full object-cover border border-slate-700/80 shadow-inner"
                       />
 

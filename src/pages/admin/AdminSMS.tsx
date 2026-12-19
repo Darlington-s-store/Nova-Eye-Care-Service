@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { apiService, Profile, SMSLog, SMSStats } from "@/lib/api";
 import { 
   Send, History, Loader2, Search, CheckCircle, XCircle, 
-  Clock, Users, RefreshCw, Sparkles, Check, 
+  Clock, Users, RefreshCw, Check, 
   RotateCcw, UserCheck, Calendar, FileText, Glasses,
   AlertCircle, X, Trash2
 } from "lucide-react";
@@ -42,7 +42,7 @@ const MESSAGE_TEMPLATES = [
   {
     id: "checkup",
     title: "Checkup Reminder",
-    icon: Sparkles,
+    icon: Calendar,
     text: "Hello from Nova Eye Care. It has been over 6 months since your last eye check. Protect your eyesight by booking a routine visit."
   },
   {
@@ -348,13 +348,13 @@ export default function AdminSMS() {
           </Card>
 
           <Card className="p-4 border rounded-xl bg-white shadow-none">
-            <p className="text-xs text-emerald-600 font-medium">Delivered</p>
-            <p className="text-2xl font-bold text-emerald-600 mt-1">{stats?.sent || 0}</p>
+            <p className="text-xs text-slate-600 font-medium">Delivered</p>
+            <p className="text-2xl font-bold text-slate-600 mt-1">{stats?.sent || 0}</p>
           </Card>
 
           <Card className="p-4 border rounded-xl bg-white shadow-none">
-            <p className="text-xs text-rose-600 font-medium">Failed</p>
-            <p className="text-2xl font-bold text-rose-600 mt-1">{stats?.failed || 0}</p>
+            <p className="text-xs text-slate-600 font-medium">Failed</p>
+            <p className="text-2xl font-bold text-slate-600 mt-1">{stats?.failed || 0}</p>
           </Card>
 
           <Card className="p-4 border rounded-xl bg-white shadow-none">
@@ -365,19 +365,19 @@ export default function AdminSMS() {
 
         {/* Sender ID Warning (Simple & Human) */}
         {hasSenderUnregisteredError && (
-          <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 text-amber-900 text-sm">
-            <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3 text-slate-700 text-sm">
+            <AlertCircle className="h-5 w-5 text-slate-600 shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-semibold text-amber-950">
+              <p className="font-semibold text-slate-900">
                 Notice: The sender name &ldquo;NovaCare&rdquo; needs approval on SMSOnlineGH
               </p>
-              <p className="text-amber-800 text-xs leading-relaxed">
+              <p className="text-slate-700 text-xs leading-relaxed">
                 Messages to Ghanaian networks require the sender name to be registered first. Log in at{" "}
                 <a 
                   href="https://www.smsonlinegh.com" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="font-semibold underline hover:text-amber-950"
+                  className="font-semibold underline hover:text-slate-900"
                 >
                   smsonlinegh.com
                 </a>{" "}
@@ -497,7 +497,7 @@ export default function AdminSMS() {
                               variant="ghost" 
                               size="sm" 
                               onClick={clearSelection}
-                              className="h-8 text-xs text-rose-600"
+                              className="h-8 text-xs text-slate-600"
                             >
                               Clear
                             </Button>
@@ -519,7 +519,7 @@ export default function AdminSMS() {
                                   <button
                                     type="button"
                                     onClick={() => togglePatient(id)}
-                                    className="hover:text-rose-600"
+                                    className="hover:text-slate-900"
                                   >
                                     <X className="h-3 w-3" />
                                   </button>
@@ -579,7 +579,7 @@ export default function AdminSMS() {
                           onClick={() => setSelectedGroup("registered")}
                           className={`p-3 rounded-lg border text-left transition-colors ${
                             selectedGroup === "registered" 
-                              ? "bg-white border-primary shadow-xs" 
+                              ? "bg-white border-primary" 
                               : "bg-white/60 border-slate-200"
                           }`}
                         >
@@ -599,7 +599,7 @@ export default function AdminSMS() {
                           onClick={() => setSelectedGroup("pending_registration")}
                           className={`p-3 rounded-lg border text-left transition-colors ${
                             selectedGroup === "pending_registration" 
-                              ? "bg-white border-primary shadow-xs" 
+                              ? "bg-white border-primary" 
                               : "bg-white/60 border-slate-200"
                           }`}
                         >
@@ -639,7 +639,7 @@ export default function AdminSMS() {
                       <label className="text-xs font-bold text-slate-700 uppercase tracking-wide">
                         Message
                       </label>
-                      <span className={`text-xs ${messageLength > 160 ? 'text-amber-600 font-semibold' : 'text-muted-foreground'}`}>
+                      <span className={`text-xs ${messageLength > 160 ? 'text-slate-700 font-semibold' : 'text-muted-foreground'}`}>
                         {messageLength} / 160 characters ({smsUnits} {smsUnits === 1 ? 'credit' : 'credits'})
                       </span>
                     </div>
@@ -769,7 +769,7 @@ export default function AdminSMS() {
                       type="button"
                       onClick={() => setHistoryStatusFilter("sent")}
                       className={`px-2.5 py-1 rounded font-medium ${
-                        historyStatusFilter === "sent" ? "bg-emerald-600 text-white" : "text-slate-600"
+                        historyStatusFilter === "sent" ? "bg-slate-900 text-white" : "text-slate-600"
                       }`}
                     >
                       Delivered
@@ -778,7 +778,7 @@ export default function AdminSMS() {
                       type="button"
                       onClick={() => setHistoryStatusFilter("failed")}
                       className={`px-2.5 py-1 rounded font-medium ${
-                        historyStatusFilter === "failed" ? "bg-rose-600 text-white" : "text-slate-600"
+                        historyStatusFilter === "failed" ? "bg-slate-900 text-white" : "text-slate-600"
                       }`}
                     >
                       Failed
@@ -793,7 +793,7 @@ export default function AdminSMS() {
                       variant="outline" 
                       onClick={() => openClearConfirm("failed")} 
                       size="sm" 
-                      className="text-rose-600 border-rose-200 hover:bg-rose-50 h-9 text-xs"
+                      className="text-slate-600 border-slate-200 hover:bg-slate-50 h-9 text-xs"
                     >
                       <Trash2 className="h-3.5 w-3.5 mr-1" /> Clear Failed ({stats.failed})
                     </Button>
@@ -871,7 +871,7 @@ export default function AdminSMS() {
                             </td>
                             <td className="p-3.5 text-center">
                               {log.status === 'sent' ? (
-                                <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-semibold">
+                                <Badge className="bg-slate-100 text-slate-700 border-slate-200 text-[10px] font-semibold">
                                   Delivered
                                 </Badge>
                               ) : (
@@ -879,7 +879,7 @@ export default function AdminSMS() {
                                   <Badge variant="destructive" className="bg-rose-50 text-rose-700 border-rose-200 text-[10px] font-semibold">
                                     Failed
                                   </Badge>
-                                  <p className="text-[10px] text-rose-600 max-w-[180px] mx-auto leading-tight">
+                                  <p className="text-[10px] text-slate-600 max-w-[180px] mx-auto leading-tight">
                                     {getLogFailureReason(log)}
                                   </p>
                                 </div>

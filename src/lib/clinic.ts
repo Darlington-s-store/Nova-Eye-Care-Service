@@ -14,7 +14,12 @@ export const CLINIC = {
   tagline: "See Better! Live Brighter!",
   phones: ["+233544172089", "+233246613184"],
   email: "info@novaeyecareservice.com",
-  address: "GE20 Dolores St, AH-1192-8485, Kan Royal Filling Station, Abuakwa. GPS address: AH-1192-7988",
+  address: "M7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi",
+  mapQuery: "6.69796, -1.70304",
+  coordinates: {
+    lat: 6.69796,
+    lng: -1.70304
+  },
   hours: {
     weekdays: "Mon–Fri: 8:00 am – 5:00 pm",
     saturday: "Saturday: 9:00 am – 2:00 pm",

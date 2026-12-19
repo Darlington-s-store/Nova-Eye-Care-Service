@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { apiService } from "@/lib/api";
+import { apiService, AUTH_STORAGE_KEYS } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { Eye, EyeOff, Loader2, ArrowLeft, Mail, Smartphone, CalendarCheck } from "lucide-react";
@@ -59,13 +59,11 @@ const Signup = () => {
   const handleSendOtp = async () => {
     setSendingOtp(true);
     try {
-      const res = await apiService.auth.sendOtp({
-        email: signup.email,
-        phone: signup.phone
-      });
-      
-      sessionStorage.setItem("signup_data", JSON.stringify(signup));
-      sessionStorage.setItem("signup_otp_token", res.otpToken);
+      const res = await apiService.auth.startRegistration({ ...signup });
+
+      // Only an opaque server-side reference is retained here. The pending profile,
+      // password and OTP code never touch browser storage (SEC-01).
+      sessionStorage.setItem(AUTH_STORAGE_KEYS.signupDraftRef, res.draftRef);
 
       toast.success("Verification code sent to your phone via SMS!");
       navigate("/verify-otp");
@@ -78,19 +76,28 @@ const Signup = () => {
     }
   };
 
+  // When the user returns from OTP verification to edit their details, the pending
+  // profile is reloaded from the short-lived server-side draft. The password is never
+  // returned, so it must be re-entered before the code is sent again (SEC-01).
+  const restoreDraftRef = (location.state as { restoreDraftRef?: string } | undefined)?.restoreDraftRef;
   useEffect(() => {
-    const savedDataStr = sessionStorage.getItem("signup_data");
-    if (savedDataStr) {
-      try {
-        const savedData = JSON.parse(savedDataStr);
-        setSignup((prev) => ({ ...prev, ...savedData }));
-        setSignUpStep(4);
-        sessionStorage.removeItem("signup_data");
-      } catch (e) {
-        console.error("Failed to parse saved signup data:", e);
-      }
-    }
-  }, []);
+    if (!restoreDraftRef) return;
+    let cancelled = false;
+    apiService.auth
+      .getRegistrationDraft(restoreDraftRef)
+      .then((draft) => {
+        if (cancelled) return;
+        setSignup((prev) => ({ ...prev, ...draft }));
+        setSignUpStep(1);
+        toast.info("Your details were restored. Please re-enter your password to continue.");
+      })
+      .catch(() => {
+        if (!cancelled) toast.error("Your registration session expired. Please enter your details again.");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [restoreDraftRef]);
 
   useEffect(() => {
     if (user) {

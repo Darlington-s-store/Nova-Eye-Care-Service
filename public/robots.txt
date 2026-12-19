@@ -12,3 +12,20 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Do not index authentication, patient-portal or administration routes.
+# (robots directives are not a security control — access is enforced server-side.)
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-otp
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /book
+Disallow: /register-patient
+Disallow: /medical-history
+Disallow: /notifications
+Disallow: /admin
+
+Sitemap: https://novaeyecareservice.com/sitemap.xml

@@ -66,7 +66,7 @@ export const getClinicContact = async (): Promise<ClinicContact> => {
     phone1: CLINIC.phones[0],
     phone2: CLINIC.phones[1] || "",
     address: CLINIC.address,
-    mapQuery: "Kan Royal Filling Station Abuakwa",
+    mapQuery: "6.69796, -1.70304",
     tagline: CLINIC.tagline
   };
 };

@@ -263,7 +263,7 @@ export default function AdminServices() {
                 <div className="flex items-center gap-2 mb-2 font-bold text-muted-foreground uppercase text-xs tracking-widest pl-2">
                   <Eye className="h-3 w-3" /> Live card preview
                 </div>
-                <Card className="p-0 overflow-hidden shadow-sm transition-all duration-500 group rounded-xl bg-white opacity-90 pointer-events-none border-dashed border-2">
+                <Card className="p-0 overflow-hidden transition-all duration-500 group rounded-xl bg-white opacity-90 pointer-events-none border-dashed border-2">
                   <div className="aspect-[16/10] relative overflow-hidden bg-muted">
                     {editing.imageUrl ? (
                       <img 
@@ -289,7 +289,7 @@ export default function AdminServices() {
                     </div>
                   </div>
                 </Card>
-                <div className="p-6 bg-info-soft rounded-2xl border border-info/10">
+                <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200">
                   <p className="text-xs leading-relaxed text-muted-foreground italic">
                     <strong>Tip:</strong> Sorter priority determines where this service appears in the grid. Lower numbers appear first. Use descriptive names for better SEO performance.
                   </p>
@@ -326,13 +326,13 @@ export default function AdminServices() {
                     animate={{ opacity: 1 }}
                   >
                     {viewMode === "list" ? (
-                      <Card className="p-4 hover:shadow-md transition-all group border-border/40 hover:border-primary/20 rounded-2xl">
+                      <Card className="p-4 transition-all group border-border/40 hover:border-primary/20 rounded-2xl">
                         <div className="flex flex-col sm:flex-row items-center gap-6">
                           <div className="h-20 w-32 shrink-0 rounded-xl bg-muted overflow-hidden border border-border/10 relative">
                             <img 
                               src={serviceImageMap[s.slug] || s.imageUrl} 
                               alt={s.name} 
-                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                              className="w-full h-full object-cover duration-700"
                               onError={(e) => { e.currentTarget.src = "/placeholder.svg"; }}
                             />
                             <div className="absolute top-1 left-1 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-md border border-white/20 font-bold">#{s.displayOrder}</div>
@@ -352,12 +352,12 @@ export default function AdminServices() {
                         </div>
                       </Card>
                     ) : (
-                      <Card className="p-0 overflow-hidden border-border/40 hover:shadow-md transition-all group flex flex-col h-full rounded-2xl relative">
+                      <Card className="p-0 overflow-hidden border-border/40 transition-all group flex flex-col h-full rounded-2xl relative">
                         <div className="aspect-video relative overflow-hidden">
                           <img 
                             src={serviceImageMap[s.slug] || s.imageUrl} 
                             alt={s.name} 
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            className="w-full h-full object-cover duration-700"
                             onError={(e) => { e.currentTarget.src = "/placeholder.svg"; }}
                           />
                           <div className="absolute top-3 left-3 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full border border-white/20 font-bold">#{s.displayOrder}</div>

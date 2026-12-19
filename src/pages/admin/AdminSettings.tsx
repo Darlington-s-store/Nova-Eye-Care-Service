@@ -98,6 +98,19 @@ const AdminSettings = () => {
     setLoading(true);
     try {
       await apiService.settings.update(clinic);
+
+      // The public Contact page renders the CMS "clinic" section, so mirror the
+      // address here to keep the live website in sync with this field.
+      if (websiteInfo && clinic.address.trim() !== websiteInfo.address) {
+        const synced: ClinicContact = {
+          ...websiteInfo,
+          address: clinic.address,
+          mapQuery: clinic.address,
+        };
+        await apiService.cms.updateSection("clinic", synced as unknown as Record<string, unknown>);
+        setWebsiteInfo(synced);
+      }
+
       toast.success("Clinic settings updated");
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
@@ -176,7 +189,7 @@ const AdminSettings = () => {
               <div className="space-y-2">
                 <Label>Clinic Address</Label>
                 <Textarea 
-                  placeholder="e.g. GE20 Dolores St, AH-1192-8485, Abuakwa"
+                  placeholder="e.g. M7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi"
                   value={clinic.address} 
                   onChange={(e) => setClinic({ ...clinic, address: e.target.value })}
                   rows={2}
@@ -289,7 +302,7 @@ const AdminSettings = () => {
                       <ShieldAlert className="h-5 w-5 text-muted-foreground" />
                       Maintenance Mode
                       {!isSuperAdmin && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-slate-100 text-slate-600 dark:text-slate-400 border border-slate-200 px-2 py-0.5 rounded-full">
                           <Lock className="w-3 h-3" /> Super Admin Only
                         </span>
                       )}
@@ -321,7 +334,7 @@ const AdminSettings = () => {
                 </div>
               </div>
 
-              <Button type="submit" disabled={loading} className="w-full sm:w-auto h-11 px-8 shadow-sm" variant="hero">
+              <Button type="submit" disabled={loading} className="w-full sm:w-auto h-11 px-8" variant="hero">
                 {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
                 Apply All Settings
               </Button>
@@ -337,7 +350,7 @@ const AdminSettings = () => {
             </h2>
             <p className="text-sm text-muted-foreground mt-1">Your personal identity in the admin center.</p>
           </div>
-          <Card className="lg:col-span-2 p-6 border shadow-sm">
+          <Card className="lg:col-span-2 p-6 border">
             <form onSubmit={handleUpdateProfile} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="full_name">Full Name</Label>
@@ -380,7 +393,7 @@ const AdminSettings = () => {
             <h2 className="text-lg font-semibold mb-1">Security</h2>
             <p className="text-sm text-muted-foreground">Manage your access credentials.</p>
           </div>
-          <Card className="md:col-span-2 p-6 border shadow-sm">
+          <Card className="md:col-span-2 p-6 border">
             <form onSubmit={handleUpdatePassword} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="new_password">New Password</Label>
@@ -455,7 +468,7 @@ const AdminSettings = () => {
                 </Link>
               </Button>
             </div>
-            <Card className="lg:col-span-2 p-6 border shadow-sm bg-slate-50/50">
+            <Card className="lg:col-span-2 p-6 border bg-slate-50/50">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-1">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Website Name</span>

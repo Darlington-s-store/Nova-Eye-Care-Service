@@ -71,8 +71,8 @@ const DEFAULT_CMS: CMSDataMap = {
     email: "info@novaeyecareservice.com",
     phone1: "+233544172089",
     phone2: "+233246613184",
-    address: "GE20 Dolores St, AH-1192-8485, Kan Royal Filling Station, Abuakwa. GPS address: AH-1192-7988",
-    mapQuery: "Kan Royal Filling Station Abuakwa"
+    address: "M7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi",
+    mapQuery: "6.69796, -1.70304"
   },
   announcements: { enabled: false, message: "" },
   hours: {}
@@ -442,7 +442,7 @@ export default function AdminCMS() {
                 <Input 
                   value={sections.clinic?.mapQuery || ""} 
                   onChange={(e) => updateSection("clinic", { ...sections.clinic, mapQuery: e.target.value })}
-                  placeholder="e.g. Kasapreko PLC Abuakwa Factory"
+                  placeholder="e.g. M7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi"
                 />
                 <p className="text-xs text-muted-foreground italic px-1">This will be used for the map embed and directions link.</p>
               </div>

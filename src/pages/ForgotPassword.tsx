@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { ArrowLeft, Loader2, MessageSquare } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
-import { apiService } from "@/lib/api";
+import { apiService, AUTH_STORAGE_KEYS } from "@/lib/api";
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
@@ -16,7 +16,7 @@ const ForgotPassword = () => {
   const [loading, setLoading] = useState(false);
   const [view, setView] = useState<"request" | "verify">("request");
   const [otp, setOtp] = useState("");
-  const [resetToken, setResetToken] = useState(() => sessionStorage.getItem("reset_token") || "");
+  const [resetRef, setResetRef] = useState("");
 
   const isEmail = identifier.includes("@");
 
@@ -29,10 +29,8 @@ const ForgotPassword = () => {
       const res = await apiService.auth.sendResetOtp({ identifier: identifier.trim() });
 
       toast.success("Reset code sent to your email and phone!");
-      if (res.resetOtpToken) {
-        setResetToken(res.resetOtpToken);
-        sessionStorage.setItem("reset_token", res.resetOtpToken);
-      }
+      setResetRef(res.resetRef);
+      sessionStorage.setItem(AUTH_STORAGE_KEYS.resetRef, res.resetRef);
       setView("verify");
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } }; message?: string };
@@ -50,15 +48,17 @@ const ForgotPassword = () => {
 
     try {
       const res = await apiService.auth.verifyResetOtp({
-        resetOtpToken: resetToken,
+        resetRef,
         otp: otp
       });
 
       if (!res.success) throw new Error(res.message || "Verification failed");
 
       toast.success("Code verified! Set your new password.");
-      
-      sessionStorage.setItem("reset_otp", otp);
+
+      // The single-use reset token authorizes one password change (SEC-01).
+      sessionStorage.setItem(AUTH_STORAGE_KEYS.resetToken, res.resetToken);
+      sessionStorage.removeItem(AUTH_STORAGE_KEYS.resetRef);
       navigate("/reset-password");
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } }; message?: string };

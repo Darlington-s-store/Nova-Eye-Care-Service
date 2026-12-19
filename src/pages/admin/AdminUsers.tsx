@@ -303,7 +303,7 @@ const AdminUsers = () => {
                   <Button 
                     onClick={handleSaveProfile} 
                     disabled={saving} 
-                    className="gap-2 rounded-xl h-10 shadow-sm transition-all"
+                    className="gap-2 rounded-xl h-10 transition-all"
                   >
                     {saving ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -316,7 +316,7 @@ const AdminUsers = () => {
               ) : (
                 <Button 
                   onClick={() => setIsEditing(true)} 
-                  className="gap-2 rounded-xl h-10 shadow-sm transition-all"
+                  className="gap-2 rounded-xl h-10 transition-all"
                 >
                   <Edit3 className="h-4 w-4" /> Edit Profile
                 </Button>
@@ -331,7 +331,7 @@ const AdminUsers = () => {
               <div className="lg:col-span-2 space-y-6">
                 
                 {/* Basic Demographics Form Card */}
-                <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden transition-all duration-300">
+                <Card className="p-6 border-border/40 relative overflow-hidden transition-all duration-300">
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-primary" />
                   <h3 className="text-sm font-bold text-primary uppercase tracking-widest mb-4 flex items-center gap-2">
                     <UserCheck className="h-4 w-4 text-primary" /> Edit Patient Demographics
@@ -414,7 +414,7 @@ const AdminUsers = () => {
                 </Card>
 
                 {/* Emergency Contact & Address Details Form */}
-                <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden transition-all duration-300">
+                <Card className="p-6 border-border/40 relative overflow-hidden transition-all duration-300">
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-slate-500" />
                   <h3 className="text-sm font-bold text-slate-700 uppercase tracking-widest mb-4 flex items-center gap-2">
                     <MapPin className="h-4 w-4 text-slate-500" /> Address & Emergency Contacts
@@ -456,10 +456,10 @@ const AdminUsers = () => {
                 </Card>
 
                 {/* Clinical History Form Card */}
-                <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden transition-all duration-300">
-                  <div className="absolute top-0 left-0 w-1.5 h-full bg-indigo-500" />
-                  <h3 className="text-sm font-bold text-indigo-700 uppercase tracking-widest mb-4 flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-indigo-500" /> Clinical Records & Medical History
+                <Card className="p-6 border-border/40 relative overflow-hidden transition-all duration-300">
+                  <div className="absolute top-0 left-0 w-1.5 h-full bg-slate-500" />
+                  <h3 className="text-sm font-bold text-slate-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <FileText className="h-4 w-4 text-slate-600" /> Clinical Records & Medical History
                   </h3>
                   <div className="space-y-4">
                     <div className="space-y-2">
@@ -510,7 +510,7 @@ const AdminUsers = () => {
               <div className="space-y-6">
                 
                 {/* Alerts & Critical Pharmacy Details Form */}
-                <Card className="p-6 border-destructive/20 shadow-sm relative overflow-hidden bg-destructive/5">
+                <Card className="p-6 border-destructive/20 relative overflow-hidden bg-destructive/5">
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-destructive" />
                   <h3 className="text-sm font-bold text-destructive uppercase tracking-widest mb-4 flex items-center gap-2">
                     <AlertTriangle className="h-4 w-4 text-destructive" /> Critical Pharmacy & Alerts
@@ -540,7 +540,7 @@ const AdminUsers = () => {
                 </Card>
 
                 {/* System Settings & Administrative Details */}
-                <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden">
+                <Card className="p-6 border-border/40 relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-slate-800" />
                   <h3 className="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2">
                     <Shield className="h-4 w-4 text-slate-800" /> System Account Settings
@@ -550,7 +550,7 @@ const AdminUsers = () => {
                       <div className="flex items-center justify-between">
                         <Label htmlFor="edit-role">User Role</Label>
                         {!isSuperAdmin && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                             <Lock className="w-3 h-3" /> Super Admin Only
                           </span>
                         )}
@@ -596,7 +596,7 @@ const AdminUsers = () => {
                   <Button 
                     onClick={handleSaveProfile} 
                     disabled={saving} 
-                    className="flex-1 rounded-xl h-11 shadow-sm"
+                    className="flex-1 rounded-xl h-11"
                   >
                     {saving ? (
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
@@ -616,13 +616,13 @@ const AdminUsers = () => {
               <div className="lg:col-span-2 space-y-6">
                 
                 {/* Visual Demographics Banner Card */}
-                <Card className="border-border/40 shadow-sm overflow-hidden relative">
+                <Card className="border-border/40 overflow-hidden relative">
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-primary" />
                   
                   {/* Header/Banner block */}
                   <div className="bg-slate-50 p-6 border-b border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <div className="h-16 w-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary border border-primary/20">
+                      <div className="h-16 w-16 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-600 border border-slate-200">
                         <User className="h-8 w-8" />
                       </div>
                       <div>
@@ -631,17 +631,17 @@ const AdminUsers = () => {
                             {selectedUser.fullName || "Guest User"}
                           </h2>
                           {selectedUser.role === "super_admin" && (
-                            <Badge className="bg-amber-500/15 text-amber-700 border-amber-300 text-xs font-bold py-0.5 rounded-full flex items-center gap-1 shadow-sm">
-                              <Shield className="h-3 w-3 text-amber-600" /> Super Admin (Overall Boss)
+                            <Badge className="bg-slate-100 text-slate-700 border-slate-200 text-xs font-bold py-0.5 rounded-full flex items-center gap-1">
+                              <Shield className="h-3 w-3 text-slate-600" /> Super Admin (Overall Boss)
                             </Badge>
                           )}
                           {selectedUser.role === "admin" && (
-                            <Badge className="bg-primary/10 text-primary border-primary/20 text-xs font-semibold py-0.5 rounded-full">
+                            <Badge className="bg-slate-100 text-slate-600 border-slate-200 text-xs font-semibold py-0.5 rounded-full">
                               Admin
                             </Badge>
                           )}
                           {selectedUser.registrationCompleted && (
-                            <Badge className="bg-green-50 text-green-700 border-green-200 text-xs font-semibold py-0.5 rounded-full">
+                            <Badge className="bg-slate-100 text-slate-700 border-slate-200 text-xs font-semibold py-0.5 rounded-full">
                               Registered Profile
                             </Badge>
                           )}
@@ -707,7 +707,7 @@ const AdminUsers = () => {
                 </Card>
 
                 {/* Emergency Contact & Address Details */}
-                <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden">
+                <Card className="p-6 border-border/40 relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-slate-500" />
                   <h3 className="text-sm font-bold text-slate-700 uppercase tracking-widest mb-4 flex items-center gap-2 border-b pb-2">
                     <MapPin className="h-4 w-4 text-slate-500" /> Residential Address & Emergency Contacts
@@ -736,10 +736,10 @@ const AdminUsers = () => {
                 </Card>
 
                 {/* Clinical History & Records */}
-                <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden">
-                  <div className="absolute top-0 left-0 w-1.5 h-full bg-indigo-500" />
-                  <h3 className="text-sm font-bold text-indigo-700 uppercase tracking-widest mb-4 flex items-center gap-2 border-b pb-2">
-                    <Eye className="h-4 w-4 text-indigo-500" /> Eye & Systemic Clinical Records
+                <Card className="p-6 border-border/40 relative overflow-hidden">
+                  <div className="absolute top-0 left-0 w-1.5 h-full bg-slate-500" />
+                  <h3 className="text-sm font-bold text-slate-600 uppercase tracking-widest mb-4 flex items-center gap-2 border-b pb-2">
+                    <Eye className="h-4 w-4 text-slate-600" /> Eye & Systemic Clinical Records
                   </h3>
                   <div className="space-y-4">
                     <div className="p-4 bg-muted/20 rounded-xl border border-muted/20 space-y-1">
@@ -771,13 +771,13 @@ const AdminUsers = () => {
 
                 {/* Super Admin User Activity History Card */}
                 {isSuperAdmin && (
-                  <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden bg-white">
-                    <div className="absolute top-0 left-0 w-1.5 h-full bg-emerald-500" />
+                  <Card className="p-6 border-border/40 relative overflow-hidden bg-white">
+                    <div className="absolute top-0 left-0 w-1.5 h-full bg-slate-500" />
                     <div className="flex items-center justify-between border-b pb-3 mb-4">
                       <div>
                         <h3 className="text-sm font-bold text-slate-800 uppercase tracking-widest flex items-center gap-2">
-                          <Activity className="h-4 w-4 text-emerald-600 animate-pulse" /> User Activity History
-                          <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px]">
+                          <Activity className="h-4 w-4 text-slate-600 animate-pulse" /> User Activity History
+                          <Badge className="bg-slate-100 text-slate-700 border-slate-200 text-[10px]">
                             Super Admin Oversight
                           </Badge>
                         </h3>
@@ -796,7 +796,7 @@ const AdminUsers = () => {
                       </div>
                     ) : userActivities.length === 0 ? (
                       <div className="p-6 text-center text-muted-foreground bg-slate-50/50 rounded-xl border border-dashed text-xs">
-                        <CheckCircle2 className="h-6 w-6 text-emerald-500 mx-auto mb-1.5 opacity-60" />
+                        <CheckCircle2 className="h-6 w-6 text-slate-500 mx-auto mb-1.5 opacity-60" />
                         <p className="font-semibold text-slate-700">No Historical Activities Logged</p>
                         <p className="text-[11px] text-muted-foreground">This user has not yet triggered any monitored system events.</p>
                       </div>
@@ -845,7 +845,7 @@ const AdminUsers = () => {
               <div className="space-y-6">
                 
                 {/* Allergy & Pharmacy Alerts Card */}
-                <Card className="p-6 border-destructive/20 shadow-sm relative overflow-hidden bg-destructive/5">
+                <Card className="p-6 border-destructive/20 relative overflow-hidden bg-destructive/5">
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-destructive" />
                   <h3 className="text-sm font-bold text-destructive uppercase tracking-widest mb-4 flex items-center gap-2 border-b pb-2">
                     <AlertTriangle className="h-4 w-4 text-destructive animate-pulse" /> Critical Medical Alerts
@@ -867,7 +867,7 @@ const AdminUsers = () => {
                 </Card>
 
                 {/* Patient Actions and Appointments summary */}
-                <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden">
+                <Card className="p-6 border-border/40 relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-slate-800" />
                   <h3 className="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2 border-b pb-2">
                     <Info className="h-4 w-4 text-slate-800" /> Patient Analytics & Quick Actions
@@ -904,7 +904,7 @@ const AdminUsers = () => {
                         variant="outline" 
                         onClick={() => openResetPasswordDialog(selectedUser.id, selectedUser.email || "")}
                         disabled={!selectedUser.email}
-                        className="w-full justify-start rounded-xl gap-2 h-11 text-warning border-warning/20 hover:bg-warning/5 hover:text-warning transition-all"
+                        className="w-full justify-start rounded-xl gap-2 h-11 text-slate-700 border-slate-200 hover:bg-slate-50 hover:text-slate-700 transition-all"
                       >
                         <KeyRound className="h-4 w-4" /> Reset Patient Password
                       </Button>
@@ -912,8 +912,8 @@ const AdminUsers = () => {
                       <div className="border-t border-muted/50 my-2" />
 
                       {selectedUser.role === "super_admin" ? (
-                        <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-800 flex items-center gap-2">
-                          <Shield className="h-4 w-4 text-amber-600 shrink-0" />
+                        <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 flex items-center gap-2">
+                          <Shield className="h-4 w-4 text-slate-600 shrink-0" />
                           <span>Protected Root Account: Super Administrator accounts cannot be deleted.</span>
                         </div>
                       ) : !isSuperAdmin ? (
@@ -959,7 +959,7 @@ const AdminUsers = () => {
             <p className="text-sm text-muted-foreground font-medium">
               Showing {filteredUsers.length} of {patientsOnly.length} patients
             </p>
-            <Button onClick={() => setIsAddDialogOpen(true)} className="gap-2 rounded-xl h-11 px-5 shadow-sm">
+            <Button onClick={() => setIsAddDialogOpen(true)} className="gap-2 rounded-xl h-11 px-5">
               <Plus className="h-5 w-5" />
               Register Patient
             </Button>
@@ -980,10 +980,10 @@ const AdminUsers = () => {
               </Card>
             ) : (
               filteredUsers.map((user) => (
-                <Card key={user.id} className="p-5 rounded-xl border border-border/70 hover:border-primary/40 shadow-sm hover:shadow-md transition-all group bg-white">
+                <Card key={user.id} className="p-5 rounded-xl border border-border/70 hover:border-primary/40 transition-all group bg-white">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div className="flex items-center gap-4">
-                      <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20 relative shrink-0">
+                      <div className="h-12 w-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 border border-slate-200 relative shrink-0">
                         <User className="h-5 w-5" />
                       </div>
                       <div>
@@ -992,7 +992,7 @@ const AdminUsers = () => {
                             {user.fullName || "Guest User"}
                           </h3>
                           {user.registrationCompleted && (
-                            <Badge variant="secondary" className="bg-green-50 text-green-700 hover:bg-green-100 border-green-200 text-[10px] h-5 rounded-full px-2">
+                            <Badge variant="secondary" className="bg-slate-100 text-slate-700 hover:bg-slate-100 border-slate-200 text-[10px] h-5 rounded-full px-2">
                               Registered
                             </Badge>
                           )}
@@ -1044,7 +1044,7 @@ const AdminUsers = () => {
                         <Button 
                           variant="outline" 
                           size="sm" 
-                          className="h-10 px-4 gap-2 text-warning border-warning/20 hover:bg-warning/5"
+                          className="h-10 px-4 gap-2 text-slate-700 border-slate-200 hover:bg-slate-50"
                           onClick={() => user.email && openResetPasswordDialog(user.id, user.email)}
                         >
                           <KeyRound className="h-4 w-4" />
@@ -1304,7 +1304,7 @@ const AdminUsers = () => {
         <DialogContent className="max-w-md rounded-xl p-6">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
-              <KeyRound className="h-5 w-5 text-warning" /> Reset Account Password
+              <KeyRound className="h-5 w-5 text-slate-600" /> Reset Account Password
             </DialogTitle>
             <DialogDescription>
               Enter a new secure password for <strong>{resetUserEmail}</strong>.
@@ -1328,7 +1328,7 @@ const AdminUsers = () => {
               <Button type="button" variant="outline" className="rounded-xl" onClick={() => setIsResetDialogOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" className="rounded-xl bg-warning hover:bg-warning/90 text-black font-semibold" disabled={resettingPassword}>
+              <Button type="submit" className="rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-semibold" disabled={resettingPassword}>
                 {resettingPassword ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Resetting...

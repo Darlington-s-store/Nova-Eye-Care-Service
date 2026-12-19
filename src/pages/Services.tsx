@@ -83,6 +83,8 @@ const Services = () => {
                       src={serviceImageMap[s.slug] || s.imageUrl} 
                       alt={s.name} 
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+                      loading="lazy"
+                      decoding="async"
                       onError={(e) => { e.currentTarget.src = "/placeholder.svg"; }}
                     />
                     <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

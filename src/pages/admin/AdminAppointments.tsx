@@ -46,10 +46,10 @@ interface PatientProfile {
 
 
 const statusStyles: Record<string, string> = {
-  pending: "bg-yellow-100 text-yellow-900 border-yellow-200",
+  pending: "bg-slate-100 text-slate-700 border-slate-200",
   confirmed: "bg-primary text-white",
   cancelled: "bg-secondary text-secondary-foreground border-border",
-  completed: "bg-green-100 text-green-900 border-green-200",
+  completed: "bg-slate-100 text-slate-700 border-slate-200",
 };
 
 const servicesList = [
@@ -328,8 +328,8 @@ const AdminAppointments = () => {
                 <a
                   href={getGoogleCalendarUrl({
                     title: `Nova Eye Care: ${viewAppt.fullName} - ${viewAppt.service}`,
-                    description: `Patient: ${viewAppt.fullName}\nPhone: ${viewAppt.phone}\nEmail: ${viewAppt.email}\nConsultation Type: ${viewAppt.appointmentType === 'virtual' ? 'Virtual (Online)' : 'In-Person (Clinic Visit)'}\nDoctor: ${viewAppt.doctorName || 'Assigned Optometrist'}\nNotes: ${viewAppt.notes || 'None'}\n\nNova Eye Care Clinic\nAbuakwa, Kumasi, Ghana\nPhones: +233 544 172 089 / +233 246 613 184`,
-                    location: viewAppt.appointmentType === 'virtual' ? 'Online (Zoom/Google Meet link will be sent)' : 'Nova Eye Care Clinic, Abuakwa, Kumasi, Ghana',
+                    description: `Patient: ${viewAppt.fullName}\nPhone: ${viewAppt.phone}\nEmail: ${viewAppt.email}\nConsultation Type: ${viewAppt.appointmentType === 'virtual' ? 'Virtual (Online)' : 'In-Person (Clinic Visit)'}\nDoctor: ${viewAppt.doctorName || 'Assigned Optometrist'}\nNotes: ${viewAppt.notes || 'None'}\n\nNova Eye Care Clinic\nM7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi\nPhones: +233 544 172 089 / +233 246 613 184`,
+                    location: viewAppt.appointmentType === 'virtual' ? 'Online (Zoom/Google Meet link will be sent)' : 'Nova Eye Care Clinic, M7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi',
                     startDateStr: viewAppt.appointmentDate,
                     startTimeStr: viewAppt.appointmentTime
                   })}
@@ -337,7 +337,7 @@ const AdminAppointments = () => {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2"
                 >
-                  <Calendar className="h-4 w-4 text-indigo-500" /> Sync to Google Calendar
+                  <Calendar className="h-4 w-4 text-slate-600" /> Sync to Google Calendar
                 </a>
               </Button>
               <Button 
@@ -350,17 +350,19 @@ const AdminAppointments = () => {
             </div>
           </div>
 
-          {/* Main 2-Column Clinical Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            
-            {/* Left Column: Demographics & Clinical Folder (spans 2 columns) */}
-            <div className="lg:col-span-2 space-y-6">
-              
-              {/* Demographics Card */}
-              <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-primary" />
+          {/* Single-Column Timeline Layout */}
+          <div className="relative pl-8">
+            {/* Timeline vertical rail */}
+            <div className="absolute left-[11px] top-2 bottom-2 w-px bg-slate-200" aria-hidden />
+
+            {/* 1. Patient Information */}
+            <section className="relative mb-6">
+              <div className="absolute -left-8 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-white ring-4 ring-background">
+                <UserCheck className="h-3.5 w-3.5" />
+              </div>
+              <Card className="p-6 border-border/40">
                 <h3 className="text-sm font-bold text-primary uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <UserCheck className="h-4 w-4 text-primary" /> Patient Information
+                  Patient Information
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-6">
                   <div>
@@ -371,7 +373,7 @@ const AdminAppointments = () => {
                     <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Account Type</span>
                     <div className="mt-1">
                       {viewAppt.userId ? (
-                        <Badge className="bg-green-50 text-green-700 border-green-200 text-xs font-bold rounded-md px-2.5 py-0.5">
+                        <Badge className="bg-slate-100 text-slate-600 border-slate-200 text-xs font-bold rounded-md px-2.5 py-0.5">
                           Linked Profile
                         </Badge>
                       ) : (
@@ -436,12 +438,70 @@ const AdminAppointments = () => {
                   )}
                 </div>
               </Card>
+            </section>
 
-              {/* Consultation / Appointment Notes */}
-              <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-indigo-500" />
-                <h3 className="text-sm font-bold text-indigo-600 uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <FileText className="h-4 w-4" /> Consultation Notes
+            {/* 2. Booking Summary */}
+            <section className="relative mb-6">
+              <div className="absolute -left-8 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-white ring-4 ring-background">
+                <Calendar className="h-3.5 w-3.5" />
+              </div>
+              <Card className="p-6 border-border/40">
+                <h3 className="text-sm font-bold text-slate-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                  Booking Summary
+                </h3>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Service Requested</span>
+                      <p className="font-bold text-base text-foreground mt-0.5">{viewAppt.service}</p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Consultation Type</span>
+                      <div className="mt-1">
+                        <Badge className="bg-slate-100 text-slate-700 border-slate-200 text-[10px] font-bold rounded-md px-2 py-0.5 capitalize" variant="outline">
+                          {viewAppt.appointmentType === "virtual" ? "Virtual (Online)" : "In-Person (Clinic)"}
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Date</span>
+                      <p className="font-semibold text-sm text-foreground mt-0.5">
+                        {new Date(viewAppt.appointmentDate).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                      </p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Time Slot</span>
+                      <p className="font-semibold text-sm text-foreground mt-0.5">{viewAppt.appointmentTime}</p>
+                    </div>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Assigned Doctor</span>
+                    <p className="font-semibold text-sm text-foreground mt-0.5">{viewAppt.doctorName || "Any Available Doctor"}</p>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Reference ID</span>
+                    <p className="font-mono text-xs text-foreground/80 bg-slate-100 p-2.5 rounded-lg border border-slate-200/50 mt-1 select-all">{viewAppt.id}</p>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Booking Logged</span>
+                    <p className="text-xs font-semibold text-muted-foreground mt-0.5">
+                      {new Date(viewAppt.createdAt).toLocaleString("en-GB")}
+                    </p>
+                  </div>
+                </div>
+              </Card>
+            </section>
+
+            {/* 3. Consultation Notes */}
+            <section className="relative mb-6">
+              <div className="absolute -left-8 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-white ring-4 ring-background">
+                <FileText className="h-3.5 w-3.5" />
+              </div>
+              <Card className="p-6 border-border/40">
+                <h3 className="text-sm font-bold text-slate-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                  Consultation Notes
                 </h3>
                 {viewAppt.notes ? (
                   <div className="bg-slate-50 border p-4 rounded-xl text-sm text-foreground leading-relaxed italic">
@@ -451,13 +511,17 @@ const AdminAppointments = () => {
                   <p className="text-sm text-muted-foreground italic bg-slate-50 border p-4 rounded-xl">No consultation notes recorded for this appointment.</p>
                 )}
               </Card>
+            </section>
 
-              {/* Patient Clinical History Pillar Folders */}
-              {viewAppt.userId && (
-                <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden">
-                  <div className="absolute top-0 left-0 w-1.5 h-full bg-teal-500" />
-                  <h3 className="text-sm font-bold text-teal-600 uppercase tracking-widest mb-4 flex items-center gap-2">
-                    <Activity className="h-4 w-4" /> Clinical & Medical History
+            {/* 4. Clinical & Medical History */}
+            {viewAppt.userId && (
+              <section className="relative mb-6">
+                <div className="absolute -left-8 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-white ring-4 ring-background">
+                  <Activity className="h-3.5 w-3.5" />
+                </div>
+                <Card className="p-6 border-border/40">
+                  <h3 className="text-sm font-bold text-slate-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                    Clinical & Medical History
                   </h3>
                   
                   {loadingHistory ? (
@@ -507,71 +571,17 @@ const AdminAppointments = () => {
                     <p className="text-sm text-muted-foreground italic bg-slate-50 p-4 rounded-xl border">Clinical profile history could not be fetched for this linked patient.</p>
                   )}
                 </Card>
-              )}
-            </div>
+              </section>
+            )}
 
-            {/* Right Column: Scheduling Information & Controls */}
-            <div className="space-y-6">
-              
-              {/* Scheduling Card */}
-              <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-violet-500" />
-                <h3 className="text-sm font-bold text-violet-600 uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <Calendar className="h-4 w-4" /> Booking Summary
-                </h3>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Service Requested</span>
-                      <p className="font-bold text-base text-foreground mt-0.5">{viewAppt.service}</p>
-                    </div>
-                    <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Consultation Type</span>
-                      <div className="mt-1">
-                        <Badge className={cn("text-[10px] font-bold rounded-md px-2 py-0.5 border capitalize", 
-                          viewAppt.appointmentType === "virtual" 
-                            ? "bg-indigo-50 text-indigo-700 border-indigo-150" 
-                            : "bg-teal-50 text-teal-700 border-teal-150"
-                        )} variant="outline">
-                          {viewAppt.appointmentType === "virtual" ? "Virtual (Online)" : "In-Person (Clinic)"}
-                        </Badge>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Date</span>
-                      <p className="font-semibold text-sm text-foreground mt-0.5">
-                        {new Date(viewAppt.appointmentDate).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                      </p>
-                    </div>
-                    <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Time Slot</span>
-                      <p className="font-semibold text-sm text-foreground mt-0.5">{viewAppt.appointmentTime}</p>
-                    </div>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Assigned Doctor</span>
-                    <p className="font-semibold text-sm text-foreground mt-0.5">{viewAppt.doctorName || "Any Available Doctor"}</p>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Reference ID</span>
-                    <p className="font-mono text-xs text-foreground/80 bg-slate-100 p-2.5 rounded-lg border border-slate-200/50 mt-1 select-all">{viewAppt.id}</p>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Booking Logged</span>
-                    <p className="text-xs font-semibold text-muted-foreground mt-0.5">
-                      {new Date(viewAppt.createdAt).toLocaleString("en-GB")}
-                    </p>
-                  </div>
-                </div>
-              </Card>
-
-              {/* Workflow Actions Card */}
-              <Card className="p-6 border-border/40 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-amber-500" />
-                <h3 className="text-sm font-bold text-amber-600 uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <Activity className="h-4 w-4" /> Appointment Status
+            {/* 5. Appointment Status & Actions */}
+            <section className="relative">
+              <div className="absolute -left-8 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-white ring-4 ring-background">
+                <Activity className="h-3.5 w-3.5" />
+              </div>
+              <Card className="p-6 border-border/40">
+                <h3 className="text-sm font-bold text-slate-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+                  Appointment Status
                 </h3>
                 
                 {/* Active Status Badge */}
@@ -586,7 +596,7 @@ const AdminAppointments = () => {
                   {viewAppt.status === "pending" && (
                     <Button 
                       onClick={() => updateStatus(viewAppt, "confirmed")} 
-                      className="w-full h-11 justify-center rounded-xl bg-primary hover:bg-primary/95 text-white gap-2 font-bold shadow-sm"
+                      className="w-full h-11 justify-center rounded-xl bg-primary hover:bg-primary/95 text-white gap-2 font-bold"
                     >
                       <CheckCircle2 className="h-5 w-5" /> Confirm Booking
                     </Button>
@@ -594,7 +604,7 @@ const AdminAppointments = () => {
                   {viewAppt.status === "confirmed" && (
                     <Button 
                       onClick={() => updateStatus(viewAppt, "completed")} 
-                      className="w-full h-11 justify-center rounded-xl bg-green-600 hover:bg-green-700 text-white gap-2 font-bold shadow-sm"
+                      className="w-full h-11 justify-center rounded-xl bg-slate-700 hover:bg-slate-800 text-white gap-2 font-bold"
                     >
                       <Check className="h-5 w-5" /> Complete Visit
                     </Button>
@@ -627,8 +637,7 @@ const AdminAppointments = () => {
                   </div>
                 </div>
               </Card>
-
-            </div>
+            </section>
           </div>
         </div>
       </AdminLayout>
@@ -644,17 +653,17 @@ const AdminAppointments = () => {
           <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Total Bookings</p>
           <p className="text-3xl font-black mt-2 text-foreground">{total}</p>
         </Card>
-        <Card className="p-4 border-border/40 border-l-4 border-l-yellow-500">
-          <p className="text-xs font-bold text-yellow-600 uppercase tracking-wider">Pending Confirmation</p>
-          <p className="text-3xl font-black mt-2 text-yellow-700">{pending}</p>
+        <Card className="p-4 border-border/40 border-l-4 border-l-slate-500">
+          <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Pending Confirmation</p>
+          <p className="text-3xl font-black mt-2 text-slate-700">{pending}</p>
         </Card>
         <Card className="p-4 border-border/40 border-l-4 border-l-primary">
           <p className="text-xs font-bold text-primary uppercase tracking-wider">Confirmed Visits</p>
           <p className="text-3xl font-black mt-2 text-primary">{confirmed}</p>
         </Card>
-        <Card className="p-4 border-border/40 border-l-4 border-l-green-500">
-          <p className="text-xs font-bold text-green-600 uppercase tracking-wider">Completed Visits</p>
-          <p className="text-3xl font-black mt-2 text-green-700">{completed}</p>
+        <Card className="p-4 border-border/40 border-l-4 border-l-slate-500">
+          <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Completed Visits</p>
+          <p className="text-3xl font-black mt-2 text-slate-700">{completed}</p>
         </Card>
       </div>
 
@@ -688,7 +697,7 @@ const AdminAppointments = () => {
       ) : (
         <div className="space-y-3">
           {filtered.map((a) => (
-            <Card key={a.id} className="p-5 hover:shadow-md transition-all border-border/40 group">
+            <Card key={a.id} className="p-5 transition-all border-border/40 group">
               <div className="flex flex-wrap gap-4 justify-between items-start">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
@@ -699,8 +708,8 @@ const AdminAppointments = () => {
                     {a.appointmentType && (
                       <Badge className={cn("text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 border rounded-full", 
                         a.appointmentType === "virtual" 
-                          ? "bg-indigo-50 text-indigo-700 border-indigo-200" 
-                          : "bg-teal-50 text-teal-700 border-teal-200"
+                          ? "bg-slate-100 text-slate-700 border-slate-200" 
+                          : "bg-slate-100 text-slate-700 border-slate-200"
                       )} variant="outline">
                         {a.appointmentType === "virtual" ? "Virtual" : "In-Person"}
                       </Badge>
@@ -730,7 +739,7 @@ const AdminAppointments = () => {
                     </Button>
                   )}
                   {a.status === "confirmed" && (
-                    <Button size="sm" variant="outline" onClick={() => updateStatus(a, "completed")} className="gap-1.5 rounded-lg text-green-700 border-green-200 bg-green-50 hover:bg-green-100">
+                    <Button size="sm" variant="outline" onClick={() => updateStatus(a, "completed")} className="gap-1.5 rounded-lg text-slate-700 border-slate-200 bg-slate-50 hover:bg-slate-100">
                       <Check className="h-3.5 w-3.5" /> Complete
                     </Button>
                   )}

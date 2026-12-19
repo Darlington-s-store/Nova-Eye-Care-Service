@@ -245,7 +245,7 @@ export default function AdminManagement() {
       <div className="space-y-6 pb-12">
         {/* Top Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="rounded-xl border border-border/70 shadow-sm">
+          <Card className="rounded-xl border border-border/70">
             <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Total Administrators</span>
               <Shield className="h-4 w-4 text-primary" />
@@ -256,18 +256,18 @@ export default function AdminManagement() {
             </CardContent>
           </Card>
 
-          <Card className="rounded-xl border border-amber-200/70 bg-amber-50/20 shadow-sm">
+          <Card className="rounded-xl border border-slate-200 bg-slate-50/50">
             <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-700">Super Admins (&ldquo;Boss&rdquo;)</span>
-              <ShieldCheck className="h-4 w-4 text-amber-600" />
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-700">Super Admins (&ldquo;Boss&rdquo;)</span>
+              <ShieldCheck className="h-4 w-4 text-slate-600" />
             </CardHeader>
             <CardContent className="p-4 pt-0">
-              <div className="text-2xl font-black text-amber-900">{superAdminCount}</div>
-              <p className="text-xs text-amber-700 mt-1">Full root system authority</p>
+              <div className="text-2xl font-black text-slate-900">{superAdminCount}</div>
+              <p className="text-xs text-slate-700 mt-1">Full root system authority</p>
             </CardContent>
           </Card>
 
-          <Card className="rounded-xl border border-border/70 shadow-sm">
+          <Card className="rounded-xl border border-border/70">
             <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Regular Admins</span>
               <UserCheck className="h-4 w-4 text-primary" />
@@ -278,10 +278,10 @@ export default function AdminManagement() {
             </CardContent>
           </Card>
 
-          <Card className="rounded-xl border border-border/70 shadow-sm">
+          <Card className="rounded-xl border border-border/70">
             <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Pending Whitelist</span>
-              <Mail className="h-4 w-4 text-indigo-600" />
+              <Mail className="h-4 w-4 text-slate-600" />
             </CardHeader>
             <CardContent className="p-4 pt-0">
               <div className="text-2xl font-black text-slate-900">{pendingAdmins.length}</div>
@@ -291,7 +291,7 @@ export default function AdminManagement() {
         </div>
 
         {/* Action Header & Search */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-border/70 shadow-sm">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-border/70">
           <div className="relative w-full sm:w-80">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
@@ -309,12 +309,12 @@ export default function AdminManagement() {
               onClick={() => setIsInviteOpen(true)}
               className="gap-2 rounded-xl text-xs h-10 border-border/80"
             >
-              <Mail className="h-4 w-4 text-indigo-600" /> Whitelist Email
+              <Mail className="h-4 w-4 text-slate-600" /> Whitelist Email
             </Button>
             <Button
               size="sm"
               onClick={() => setIsAddOpen(true)}
-              className="gap-2 rounded-xl text-xs h-10 shadow-sm bg-primary hover:bg-primary/90"
+              className="gap-2 rounded-xl text-xs h-10 bg-primary hover:bg-primary/90"
             >
               <UserPlus className="h-4 w-4" /> Provision New Admin
             </Button>
@@ -322,7 +322,7 @@ export default function AdminManagement() {
         </div>
 
         {/* Active Administrators Table */}
-        <Card className="rounded-xl border border-border/70 shadow-sm">
+        <Card className="rounded-xl border border-border/70">
           <CardHeader className="p-5 pb-3 border-b border-slate-100 flex flex-row items-center justify-between">
             <div>
               <CardTitle className="text-base font-bold flex items-center gap-2 text-slate-900">
@@ -388,11 +388,11 @@ export default function AdminManagement() {
 
                           <td className="p-3">
                             {isSuper ? (
-                              <Badge className="bg-amber-500/15 text-amber-700 border-amber-300 font-bold flex items-center gap-1 w-fit">
-                                <ShieldCheck className="h-3 w-3 text-amber-600" /> Super Admin (&ldquo;Overall Boss&rdquo;)
+                              <Badge className="bg-slate-100 text-slate-700 border-slate-200 font-bold flex items-center gap-1 w-fit">
+                                <ShieldCheck className="h-3 w-3 text-slate-600" /> Super Admin (&ldquo;Overall Boss&rdquo;)
                               </Badge>
                             ) : (
-                              <Badge className="bg-primary/10 text-primary border-primary/20 font-semibold w-fit">
+                              <Badge className="bg-slate-100 text-slate-600 border-slate-200 font-semibold w-fit">
                                 Clinic Admin
                               </Badge>
                             )}
@@ -443,7 +443,7 @@ export default function AdminManagement() {
                                   setNewPassword("");
                                   setIsResetOpen(true);
                                 }}
-                                className="h-8 text-xs rounded-lg gap-1 border-slate-200 text-amber-700 hover:bg-amber-50"
+                                className="h-8 text-xs rounded-lg gap-1 border-slate-200 text-slate-700 hover:bg-slate-50"
                               >
                                 <KeyRound className="h-3 w-3" /> Reset
                               </Button>
@@ -453,7 +453,7 @@ export default function AdminManagement() {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => handleUnlockAdmin(admin)}
-                                className="h-8 text-xs rounded-lg gap-1 border-slate-200 text-emerald-700 hover:bg-emerald-50"
+                                className="h-8 text-xs rounded-lg gap-1 border-slate-200 text-slate-700 hover:bg-slate-50"
                                 title="Reset failed login counters and unlock account"
                               >
                                 <Unlock className="h-3 w-3" />
@@ -471,11 +471,11 @@ export default function AdminManagement() {
         </Card>
 
         {/* Pending Whitelisted Admin Invitations */}
-        <Card className="rounded-xl border border-border/70 shadow-sm">
+        <Card className="rounded-xl border border-border/70">
           <CardHeader className="p-5 pb-3 border-b border-slate-100 flex flex-row items-center justify-between">
             <div>
               <CardTitle className="text-base font-bold flex items-center gap-2 text-slate-900">
-                <Mail className="h-4 w-4 text-indigo-600" /> Authorized Admin Whitelist Invitations
+                <Mail className="h-4 w-4 text-slate-600" /> Authorized Admin Whitelist Invitations
               </CardTitle>
               <CardDescription className="text-xs">
                 Email addresses listed here are pre-approved to register or sign up as administrators. You can revoke invitations at any time.
@@ -485,7 +485,7 @@ export default function AdminManagement() {
               size="sm"
               variant="outline"
               onClick={() => setIsInviteOpen(true)}
-              className="h-8 text-xs gap-1.5 rounded-lg border-indigo-200 text-indigo-700 hover:bg-indigo-50"
+              className="h-8 text-xs gap-1.5 rounded-lg border-slate-200 text-slate-700 hover:bg-slate-50"
             >
               <Plus className="h-3.5 w-3.5" /> Add Email
             </Button>
@@ -493,7 +493,7 @@ export default function AdminManagement() {
           <CardContent className="p-5">
             {pendingAdmins.length === 0 ? (
               <div className="p-6 text-center text-muted-foreground bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
-                <CheckCircle2 className="h-7 w-7 text-emerald-500 mx-auto mb-1.5 opacity-80" />
+                <CheckCircle2 className="h-7 w-7 text-slate-500 mx-auto mb-1.5 opacity-80" />
                 <p className="text-xs font-semibold text-slate-800">No Pending Whitelisted Invitations</p>
                 <p className="text-[11px] text-muted-foreground mt-0.5">
                   All current administrative accounts are already registered and active.
@@ -504,7 +504,7 @@ export default function AdminManagement() {
                 {pendingAdmins.map((item) => (
                   <div key={item.email} className="py-3 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="h-8 w-8 rounded-full bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs">
+                      <div className="h-8 w-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-xs">
                         @
                       </div>
                       <div>
@@ -640,7 +640,7 @@ export default function AdminManagement() {
         <DialogContent className="max-w-md rounded-2xl p-6">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold flex items-center gap-2 text-slate-900">
-              <KeyRound className="h-5 w-5 text-amber-600" /> Reset Administrator Password
+              <KeyRound className="h-5 w-5 text-slate-600" /> Reset Administrator Password
             </DialogTitle>
             <DialogDescription className="text-xs">
               Set a new secure password for <strong>{targetAdmin?.email}</strong>. This will also clear any account lockout counters.
@@ -673,7 +673,7 @@ export default function AdminManagement() {
               <Button
                 type="submit"
                 disabled={resetting}
-                className="rounded-xl h-9 text-xs bg-amber-600 hover:bg-amber-700 text-white"
+                className="rounded-xl h-9 text-xs bg-slate-700 hover:bg-slate-800 text-white"
               >
                 {resetting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Update Password"}
               </Button>
@@ -710,8 +710,8 @@ export default function AdminManagement() {
             </div>
 
             {selectedRole === "user" && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
+              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-slate-600 shrink-0" />
                 <span>Demoting this user to Patient will immediately revoke their access to this Admin Dashboard.</span>
               </div>
             )}
@@ -742,7 +742,7 @@ export default function AdminManagement() {
         <DialogContent className="max-w-md rounded-2xl p-6">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold flex items-center gap-2 text-slate-900">
-              <Mail className="h-5 w-5 text-indigo-600" /> Whitelist Admin Invitation Email
+              <Mail className="h-5 w-5 text-slate-600" /> Whitelist Admin Invitation Email
             </DialogTitle>
             <DialogDescription className="text-xs">
               Authorized email addresses can self-register as an administrator from the signup portal.
@@ -775,7 +775,7 @@ export default function AdminManagement() {
               <Button
                 type="submit"
                 disabled={inviting}
-                className="rounded-xl h-9 text-xs bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5"
+                className="rounded-xl h-9 text-xs bg-slate-700 hover:bg-slate-800 text-white gap-1.5"
               >
                 {inviting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
                 Authorize Email

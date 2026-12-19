@@ -304,8 +304,8 @@ const Book = () => {
                   <a 
                     href={getGoogleCalendarUrl({
                       title: `Eye Exam: ${success.service} - Nova Eye Care`,
-                      description: `Consultation Type: ${success.appointment_type === 'virtual' ? 'Virtual (Online)' : 'In-Person (Clinic Visit)'}\nDoctor: ${success.doctor_name || 'Assigned Optometrist'}\nNotes: ${success.notes || 'None'}\n\nNova Eye Care Clinic\nAbuakwa, Kumasi, Ghana\nPhones: +233 544 172 089 / +233 246 613 184`,
-                      location: success.appointment_type === 'virtual' ? 'Online (Zoom/Google Meet link will be sent)' : 'Nova Eye Care Clinic, Abuakwa, Kumasi, Ghana',
+                      description: `Consultation Type: ${success.appointment_type === 'virtual' ? 'Virtual (Online)' : 'In-Person (Clinic Visit)'}\nDoctor: ${success.doctor_name || 'Assigned Optometrist'}\nNotes: ${success.notes || 'None'}\n\nNova Eye Care Clinic\nM7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi\nPhones: +233 544 172 089 / +233 246 613 184`,
+                      location: success.appointment_type === 'virtual' ? 'Online (Zoom/Google Meet link will be sent)' : 'Nova Eye Care Clinic, M7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi',
                       startDateStr: success.appointment_date,
                       startTimeStr: success.appointment_time
                     })}
@@ -565,7 +565,7 @@ const Book = () => {
                                   >
                                     <div className="flex items-center gap-3">
                                       {doc.photo ? (
-                                        <img src={doc.photo} alt={doc.name} className="h-9 w-9 rounded-full object-cover border border-border" />
+                                        <img src={doc.photo} alt={doc.name} loading="lazy" decoding="async" className="h-9 w-9 rounded-full object-cover border border-border" />
                                       ) : (
                                         <div className={`h-9 w-9 rounded-full flex items-center justify-center border ${
                                           isSelected ? "bg-primary text-white border-primary" : "bg-muted text-muted-foreground border-slate-200"

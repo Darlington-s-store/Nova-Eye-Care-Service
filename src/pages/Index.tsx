@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { apiService, Service } from "@/lib/api";
 import { serviceImageMap } from "@/lib/service-images";
+import { serviceResponsiveMap } from "@/lib/responsive-images";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { MapEmbed } from "@/components/MapEmbed";
 
 const trustPoints = [
@@ -99,18 +101,35 @@ const Home = () => {
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s) => {
                 const sImage = serviceImageMap[s.slug] || s.imageUrl;
+                const responsive = serviceResponsiveMap[s.slug];
                 return (
                   <Link key={s.slug} to="/services" className="group">
                     <Card className="h-full bg-slate-50/50 hover:bg-white border border-slate-200/80 rounded-xl overflow-hidden hover:border-primary/50 hover:shadow-md transition-all duration-300">
                       <div className="h-48 overflow-hidden relative">
-                        <img
-                          src={sImage}
-                          alt={s.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
-                          decoding="async"
-                          onError={(e) => { e.currentTarget.src = "/placeholder.svg"; }}
-                        />
+                        {responsive ? (
+                          <ResponsiveImage
+                            sources={responsive.sources}
+                            src={responsive.src}
+                            srcSet={responsive.srcSet}
+                            sizes={responsive.sizes}
+                            width={responsive.width}
+                            height={responsive.height}
+                            alt={s.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                            decoding="async"
+                            onError={(e) => { e.currentTarget.src = "/placeholder.svg"; }}
+                          />
+                        ) : (
+                          <img
+                            src={sImage}
+                            alt={s.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                            decoding="async"
+                            onError={(e) => { e.currentTarget.src = "/placeholder.svg"; }}
+                          />
+                        )}
                         <div className="absolute inset-0 bg-slate-950/5 group-hover:bg-slate-950/0 transition-colors duration-300" />
                       </div>
                       <div className="p-6">

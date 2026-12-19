@@ -25,6 +25,10 @@ interface HeroProps {
 export const Hero = ({ hero }: HeroProps) => {
   const [bgImages, setBgImages] = useState<string[]>(defaultBgImages);
   const [currentBgIndex, setCurrentBgIndex] = useState(0);
+  // P-01: keep ONLY the LCP slide mounted during the initial load so the other
+  // carousel images cannot compete with it for bandwidth. The remaining slides
+  // are mounted shortly after first paint, before the first rotation.
+  const [showAllSlides, setShowAllSlides] = useState(false);
 
   useEffect(() => {
     if (hero?.backgroundImage) {
@@ -44,10 +48,14 @@ export const Hero = ({ hero }: HeroProps) => {
 
   useEffect(() => {
     if (bgImages.length <= 1) return;
+    const warm = setTimeout(() => setShowAllSlides(true), 3500);
     const interval = setInterval(() => {
       setCurrentBgIndex(prev => (prev + 1) % bgImages.length);
     }, 6000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(warm);
+      clearInterval(interval);
+    };
   }, [bgImages]);
 
   return (
@@ -56,6 +64,8 @@ export const Hero = ({ hero }: HeroProps) => {
       {bgImages.map((image, index) => {
         const isActive = index === currentBgIndex;
         const isFirst = index === 0;
+        // Only the first slide is painted initially; the rest join after warm-up.
+        if (!isFirst && !showAllSlides && !isActive) return null;
         return (
           <img
             key={image + index}

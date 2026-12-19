@@ -1,5 +1,6 @@
 import { defineConfig, Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
+import { imagetools } from "vite-imagetools";
 import path from "path";
 import fs from "fs";
 
@@ -29,7 +30,7 @@ export default defineConfig(({ mode }) => {
         overlay: false,
       },
     },
-    plugins: [react(), adminRenamePlugin],
+    plugins: [imagetools(), react(), adminRenamePlugin],
     build: {
       outDir: isAdmin ? "dist-admin" : "dist",
       rollupOptions: {

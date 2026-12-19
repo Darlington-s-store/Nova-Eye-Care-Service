@@ -18,6 +18,8 @@ type Service = {
 };
 
 import { serviceImageMap } from "@/lib/service-images";
+import { serviceResponsiveMap } from "@/lib/responsive-images";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 
 const container = {
   hidden: { opacity: 0 },
@@ -75,18 +77,36 @@ const Services = () => {
             animate="show"
             className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {services.map((s) => (
+            {services.map((s) => {
+              const resp = serviceResponsiveMap[s.slug];
+              return (
               <motion.div key={s.slug} variants={item}>
                 <Card id={s.slug} className="p-0 overflow-hidden border border-border/70 hover:border-primary/50 shadow-sm hover:shadow-md transition-all duration-300 scroll-mt-24 group h-full flex flex-col rounded-2xl bg-white">
                   <div className="aspect-[16/10] relative overflow-hidden">
-                    <img 
-                      src={serviceImageMap[s.slug] || s.imageUrl} 
-                      alt={s.name} 
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-                      loading="lazy"
-                      decoding="async"
-                      onError={(e) => { e.currentTarget.src = "/placeholder.svg"; }}
-                    />
+                    {resp ? (
+                      <ResponsiveImage
+                        sources={resp.sources}
+                        src={resp.src}
+                        srcSet={resp.srcSet}
+                        sizes={resp.sizes}
+                        width={resp.width}
+                        height={resp.height}
+                        alt={s.name}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                        onError={(e) => { e.currentTarget.src = "/placeholder.svg"; }}
+                      />
+                    ) : (
+                      <img
+                        src={serviceImageMap[s.slug] || s.imageUrl}
+                        alt={s.name}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                        onError={(e) => { e.currentTarget.src = "/placeholder.svg"; }}
+                      />
+                    )}
                     <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>
                   <div className="p-8 flex flex-col flex-grow items-start">
@@ -106,7 +126,8 @@ const Services = () => {
                   </div>
                 </Card>
               </motion.div>
-            ))}
+              );
+            })}
           </motion.div>
         )}
       </section>

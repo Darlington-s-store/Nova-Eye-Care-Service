@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#003b5c" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <title>NOVA Eye Care Services | See Better, Live Brighter | Optometry Clinic Ghana</title>
@@ -12,8 +13,40 @@
     <meta property="og:title" content="NOVA Eye Care Services | See Better, Live Brighter" />
     <meta property="og:description" content="Professional optometry care in Ghana — eye exams, contact lenses, vision therapy, low vision and DVLA eye testing." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://novaeyecareservice.com/" />
+    <meta property="og:site_name" content="NOVA Eye Care Services" />
+
+    <link rel="canonical" href="https://novaeyecareservice.com/" />
 
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+      P-03 — Render-blocking CSS / fonts.
+      Preconnect to the font + API origins so the first byte arrives sooner, then
+      load the Inter stylesheet NON-blocking (preload → stylesheet on load) with
+      font-display=swap and a matching system fallback in `src/index.css`. The
+      critical path no longer waits on fonts.googleapis.com.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://nova-backend-881p.onrender.com" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    </noscript>
+
+    <!--
+      P-01 — LCP discovery. Preload the default first-hero image with high priority
+      so the browser starts fetching it while parsing the HTML (before the React
+      bundle runs). The Hero component renders this exact URL as its first slide, so
+      there is no duplicate fetch.
+    -->
+    <link rel="preload" as="image" href="/services/hero-home.jpg" fetchpriority="high" type="image/jpeg" />
   </head>
 
   <body>

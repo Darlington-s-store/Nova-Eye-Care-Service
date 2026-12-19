@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { Card } from "@/components/ui/card";
@@ -12,6 +13,7 @@ import { PageHero } from "@/components/PageHero";
 import { motion, AnimatePresence } from "framer-motion";
 import heroContact from "@/assets/no.jpeg";
 import { getClinicContact, ClinicContact, getCMSContent } from "@/lib/cms";
+import { MapEmbed } from "@/components/MapEmbed";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -165,15 +167,12 @@ const Contact = () => {
              className="relative group"
           >
             <Card className="overflow-hidden border-border/60 rounded-3xl shadow-card h-[400px] relative z-0">
-              <iframe
+              <MapEmbed
                 title="NOVA Eye Care Location"
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304")}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
-                width="100%"
-                height="100%"
-                style={{ border: 0, filter: "grayscale(0.2) contrast(1.1) brightness(0.95)" }}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
+                mapQuery={clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304"}
+                address={clinic?.address || CLINIC.address}
+                className="h-full"
+                filter="grayscale(0.2) contrast(1.1) brightness(0.95)"
               />
               <div className="absolute bottom-4 left-4 right-4 bg-background/85 backdrop-blur-lg p-4 rounded-2xl border border-border/50 shadow-md flex items-center justify-between pointer-events-auto md:translate-y-20 md:group-hover:translate-y-0 translate-y-0 transition-all duration-500 ease-out z-10">
                 <div className="flex items-center gap-3 min-w-0">
@@ -247,7 +246,9 @@ const Contact = () => {
                   </motion.div>
                   
                   <p className="text-center text-xs text-muted-foreground px-4">
-                    By clicking send, you agree to our privacy policy and consent to us contacting you regarding your inquiry.
+                    By clicking send, you agree to our{" "}
+                    <Link to="/privacy" className="text-primary underline hover:no-underline">privacy policy</Link>{" "}
+                    and consent to us contacting you regarding your inquiry.
                   </p>
                 </motion.form>
               )}

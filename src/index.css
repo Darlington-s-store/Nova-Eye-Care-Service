@@ -1,4 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/*
+ * P-03: the Inter webfont is loaded non-blocking from index.html / admin.html
+ * (preconnect + preload → stylesheet with font-display=swap). Importing it here
+ * with `@import` made it render-blocking and stalled the critical path, so it was
+ * removed. The `font-family` declarations below keep a system fallback stack so
+ * text paints immediately with the fallback and swaps to Inter when it arrives.
+ */
 
 @tailwind base;
 @tailwind components;
@@ -92,11 +98,18 @@
   html { scroll-behavior: smooth; }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     font-size: 16px; /* Increased base font size */
   }
-  h1, h2, h3, h4 { font-family: 'Inter', sans-serif; letter-spacing: -0.02em; }
+  h1, h2, h3, h4 { font-family: 'Inter', system-ui, sans-serif; letter-spacing: -0.02em; }
+
+  /* A-01: visible keyboard focus for interactive elements (WCAG 2.4.7). */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 }
 
 @layer components {
@@ -283,5 +296,22 @@
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.35);
+}
+
+/*
+ * A-01 — Respect the user's reduced-motion preference (WCAG 2.3.3).
+ * Disables the hero Ken-Burns zoom, entrance animations and long transitions so
+ * patients who request less motion see stable, immediately-readable content.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 

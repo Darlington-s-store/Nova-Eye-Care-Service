@@ -20,6 +20,7 @@ const Contact = lazy(() => import("./pages/Contact.tsx"));
 const Dvla = lazy(() => import("./pages/Dvla.tsx"));
 const About = lazy(() => import("./pages/About.tsx"));
 const Reviews = lazy(() => import("./pages/Reviews.tsx"));
+const Privacy = lazy(() => import("./pages/Privacy.tsx"));
 const Login = lazy(() => import("@/pages/Login"));
 const Signup = lazy(() => import("@/pages/Signup"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword.tsx"));
@@ -123,6 +124,7 @@ const App = () => (
                 <Route path="/dvla" element={<Dvla />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/reviews" element={<Reviews />} />
+                <Route path="/privacy" element={<Privacy />} />
 
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />

@@ -1,14 +1,36 @@
-import { ReactNode } from "react";
+import { ReactNode, Suspense, lazy, useEffect, useState } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
-import { ChatWidget } from "./ChatWidget";
 import { AnnouncementBanner } from "./AnnouncementBanner";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
 
+// P-04 — The chat/voice concierge is a large first-party module (speech synthesis,
+// speech recognition, the whole conversation UI). It is not needed for first paint,
+// so it is code-split into its own chunk and only mounted once the browser is idle
+// (or, as a fallback, a couple of seconds after load). The public landing page no
+// longer pays for this JavaScript during the initial load.
+const ChatWidget = lazy(() => import("./ChatWidget").then((m) => ({ default: m.ChatWidget })));
+
 export const Layout = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
-  
+  const [showChat, setShowChat] = useState(false);
+
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(() => setShowChat(true), { timeout: 4000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+
+    const id = window.setTimeout(() => setShowChat(true), 2500);
+    return () => window.clearTimeout(id);
+  }, []);
+
   return (
     <div className="flex min-h-screen flex-col bg-background selection:bg-primary/10 selection:text-primary">
       <AnnouncementBanner />
@@ -26,7 +48,11 @@ export const Layout = ({ children }: { children: ReactNode }) => {
         </motion.main>
       </AnimatePresence>
       <Footer />
-      <ChatWidget />
+      {showChat && (
+        <Suspense fallback={null}>
+          <ChatWidget />
+        </Suspense>
+      )}
     </div>
   );
 };

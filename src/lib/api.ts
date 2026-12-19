@@ -37,13 +37,11 @@ const toCamel = (obj: any): any => {
   return obj;
 };
 
-// Attach the interim Bearer fallback (only present when the cookie session is
-// unavailable) and the CSRF double-submit token for cookie-authenticated writes.
+// Attach the CSRF double-submit token for cookie-authenticated writes.
+// SEC-02/S-01: the session itself is the HttpOnly `nova_session` cookie and is NOT
+// readable by JavaScript. The previous interim `nova_auth_token` sessionStorage
+// Bearer fallback has been removed so no reusable credential is exposed to JS.
 api.interceptors.request.use((config) => {
-  const token = sessionStorage.getItem('nova_auth_token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
   const method = (config.method || 'get').toLowerCase();
   if (['post', 'put', 'patch', 'delete'].includes(method)) {
     const csrf = getCookie('nova_csrf');
@@ -97,26 +95,10 @@ export const clearAuthFlowStorage = () => {
 // Ensure legacy sensitive keys are purged as soon as the app boots.
 purgeLegacyAuthStorage();
 
-// SEC-02: the backend issues the session as an HttpOnly cookie. Confirm the cookie
-// session works via /auth/me; only if the browser refuses the cookie (e.g. a
-// cross-site deployment with third-party cookies blocked) fall back to an interim
-// in-session Bearer token. The Bearer fallback is a documented, time-bound migration.
-const establishSession = async (interimToken?: string) => {
-  try {
-    await api.get('/auth/me');
-    sessionStorage.removeItem('nova_auth_token');
-  } catch (err) {
-    const status = (err as { response?: { status?: number } })?.response?.status;
-    if (interimToken && (status === 401 || !status)) {
-      sessionStorage.setItem('nova_auth_token', interimToken);
-      try {
-        await api.get('/auth/me');
-      } catch {
-        sessionStorage.removeItem('nova_auth_token');
-      }
-    }
-  }
-};
+// SEC-02/S-01: the backend issues the session as an HttpOnly cookie. There is no
+// JavaScript-readable credential — the `withCredentials` Axios client carries the
+// cookie automatically and the CSRF cookie is echoed on writes. The former
+// `sessionStorage` Bearer fallback was removed as part of the completed migration.
 
 export interface AuthResponse {
   token: string;
@@ -306,23 +288,19 @@ export const apiService = {
   auth: {
     login: async (credentials: Record<string, unknown>): Promise<AuthResponse> => {
       const { data } = await api.post('/auth/login', credentials);
-      await establishSession(data.token);
       return data;
     },
     register: async (userData: Record<string, unknown>): Promise<AuthResponse> => {
       const { data } = await api.post('/auth/register', userData);
-      await establishSession(data.token);
       return data;
     },
     loginWithGoogle: async (idToken: string): Promise<AuthResponse> => {
       const { data } = await api.post('/auth/google', { idToken });
-      await establishSession(data.token);
       return data;
     },
     logout: () => {
       // SEC-02: revoke the session server-side and clear the HttpOnly cookie.
       api.post('/auth/logout').catch(() => { /* best-effort */ });
-      sessionStorage.removeItem('nova_auth_token');
       clearAuthFlowStorage();
     },
     getMe: async (): Promise<User> => {

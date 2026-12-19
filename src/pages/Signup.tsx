@@ -298,6 +298,11 @@ const Signup = () => {
                   Sign up with Google
                 </Button>
               </div>
+
+              <p className="text-center text-xs text-slate-500 leading-relaxed">
+                By creating an account you agree to our{" "}
+                <Link to="/privacy" className="text-primary underline hover:no-underline font-medium">Privacy Policy</Link>.
+              </p>
             </div>
           )}
 

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { apiService, Service } from "@/lib/api";
 import { serviceImageMap } from "@/lib/service-images";
+import { MapEmbed } from "@/components/MapEmbed";
 
 const trustPoints = [
   { icon: Award, title: "Licensed Optometrists", text: "Experienced eye doctors who take time to answer your questions." },
@@ -194,17 +195,12 @@ const Home = () => {
             </Button>
           </div>
 
-          <div className="h-[400px] rounded-xl overflow-hidden border border-slate-200">
-            <iframe
-              title="Location"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304")}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              loading="lazy"
-              allowFullScreen
-            />
-          </div>
+          <MapEmbed
+            title="NOVA Eye Care clinic location"
+            mapQuery={clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304"}
+            address={clinic?.address || CLINIC.address}
+            className="h-[400px] rounded-xl border border-slate-200"
+          />
         </div>
       </section>
 

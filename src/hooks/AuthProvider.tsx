@@ -9,10 +9,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   const checkAuth = useCallback(async () => {
-    // SEC-02: the session is carried by an HttpOnly cookie, so we always probe
-    // /auth/me rather than gating on a token in Web Storage. An interim Bearer
-    // fallback (sessionStorage) is attached automatically by the api client when
-    // the cookie session is unavailable.
+    // SEC-02/S-01: the session is carried solely by the HttpOnly cookie, so we
+    // always probe /auth/me. No token is read from or written to Web Storage.
     const attemptGetMe = async (isRetry = false): Promise<boolean> => {
       try {
         const data = await apiService.auth.getMe();
@@ -39,9 +37,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       } catch (err: unknown) {
         const axiosError = err as { response?: { status: number }; code?: string; message?: string };
         
-        // If 401 Unauthorized, token is definitely invalid / expired
+        // If 401 Unauthorized, the session cookie is invalid / expired
         if (axiosError.response?.status === 401) {
-          sessionStorage.removeItem('nova_auth_token');
           setUser(null);
           setRoles([]);
           return false;
@@ -68,13 +65,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     checkAuth();
-    
-    const handleStorage = (e: StorageEvent) => {
-      if (e.key === 'nova_auth_token') checkAuth();
-    };
-    
-    window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
   }, [checkAuth]);
 
   const value: AuthContextType = {

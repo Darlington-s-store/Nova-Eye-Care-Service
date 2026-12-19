@@ -4,15 +4,19 @@ import { Button } from "@/components/ui/button";
 import { CLINIC } from "@/lib/clinic";
 import { HeroContent } from "@/lib/cms";
 import { CalendarCheck, ArrowRight } from "lucide-react";
-import heroHome from "@/assets/hero-home.jpg";
 import heroGeneral from "@/assets/hero.jpeg";
 import heroHerrr from "@/assets/Herrr.jpeg";
 
-const defaultBgImages = [
-  heroHome,
-  heroGeneral,
-  heroHerrr
-];
+/**
+ * P-01 — The first visible hero image is the mobile LCP element. It is served from
+ * a stable public path (`/services/hero-home.jpg`) that matches the `<link
+ * rel="preload" as="image" ... fetchpriority="high">` in index.html, and rendered as
+ * a real `<img>` (not a CSS background) so the browser can prioritise it and start
+ * the fetch during HTML parsing — before the React bundle executes. Later slides are
+ * lazy-loaded and only decoded when they are about to be shown.
+ */
+const FIRST_HERO_SRC = "/services/hero-home.jpg";
+const defaultBgImages = [FIRST_HERO_SRC, heroGeneral, heroHerrr];
 
 interface HeroProps {
   hero: HeroContent | null;
@@ -49,21 +53,32 @@ export const Hero = ({ hero }: HeroProps) => {
   return (
     <section className="relative bg-slate-950 text-white min-h-[65vh] sm:min-h-[70vh] md:min-h-[75vh] lg:min-h-[85vh] flex items-center justify-center py-12 sm:py-20 md:py-28 lg:py-32 overflow-hidden">
       {/* Fading Background Slideshow */}
-      {bgImages.map((image, index) => (
-        <div
-          key={image + index}
-          className={`absolute inset-0 bg-cover bg-center transition-all ease-in-out ${index === currentBgIndex
-              ? "opacity-40 scale-105"
-              : "opacity-0 scale-100 pointer-events-none"
+      {bgImages.map((image, index) => {
+        const isActive = index === currentBgIndex;
+        const isFirst = index === 0;
+        return (
+          <img
+            key={image + index}
+            src={image}
+            alt=""
+            aria-hidden="true"
+            width={1920}
+            height={1080}
+            // P-01: first slide is eager + high priority (LCP); the others stay lazy.
+            loading={isFirst ? "eager" : "lazy"}
+            fetchPriority={isFirst ? "high" : "low"}
+            decoding={isFirst ? "sync" : "async"}
+            className={`absolute inset-0 h-full w-full object-cover transition-all ease-in-out ${
+              isActive ? "opacity-40 scale-105" : "opacity-0 scale-100 pointer-events-none"
             }`}
-          style={{
-            backgroundImage: `url(${image})`,
-            transitionDuration: "2000ms",
-            transformOrigin: "center center",
-            animation: index === currentBgIndex ? "kenburns 30s ease-out infinite alternate" : "none"
-          }}
-        />
-      ))}
+            style={{
+              transitionDuration: "2000ms",
+              transformOrigin: "center center",
+              animation: isActive ? "kenburns 30s ease-out infinite alternate" : "none"
+            }}
+          />
+        );
+      })}
 
       {/* CSS Keyframes for Ken Burns zoom effect */}
       <style>{`
@@ -106,15 +121,21 @@ export const Hero = ({ hero }: HeroProps) => {
 
       {/* Slideshow Indicator Dots */}
       {bgImages.length > 1 && (
-        <div className="absolute bottom-6 sm:bottom-8 left-0 right-0 flex justify-center gap-2.5 z-20">
+        <div className="absolute bottom-6 sm:bottom-8 left-0 right-0 flex justify-center gap-1.5 z-20">
           {bgImages.map((_, idx) => (
             <button
               key={idx}
               onClick={() => setCurrentBgIndex(idx)}
-              className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${idx === currentBgIndex ? "bg-white scale-125 shadow-sm" : "bg-white/40 hover:bg-white/70"
-                }`}
+              className="p-2 -m-1 rounded-full focus-visible:outline-2 focus-visible:outline-white"
               aria-label={`Go to slide ${idx + 1}`}
-            />
+              aria-current={idx === currentBgIndex}
+            >
+              <span
+                className={`block h-2.5 w-2.5 rounded-full transition-all duration-300 ${
+                  idx === currentBgIndex ? "bg-white scale-125 shadow-sm" : "bg-white/40 hover:bg-white/70"
+                }`}
+              />
+            </button>
           ))}
         </div>
       )}

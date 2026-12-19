@@ -44,6 +44,7 @@ export const Footer = () => {
             <li><Link to="/dvla" className="hover:text-white hover:underline transition-colors">DVLA Eye Testing</Link></li>
             <li><Link to="/about" className="hover:text-white hover:underline transition-colors">About Us</Link></li>
             <li><Link to="/contact" className="hover:text-white hover:underline transition-colors">Contact</Link></li>
+            <li><Link to="/privacy" className="hover:text-white hover:underline transition-colors">Privacy Policy</Link></li>
           </ul>
         </div>
 
@@ -75,7 +76,8 @@ export const Footer = () => {
       </div>
       <div className="border-t border-[#002f4a] py-6 bg-black/10">
         <div className="container text-xs text-slate-400 text-center">
-          © {new Date().getFullYear()} NOVA Eye Care Services. All rights reserved.
+          © {new Date().getFullYear()} NOVA Eye Care Services. All rights reserved. ·{" "}
+          <Link to="/privacy" className="hover:text-white hover:underline transition-colors">Privacy Policy</Link>
         </div>
       </div>
     </footer>

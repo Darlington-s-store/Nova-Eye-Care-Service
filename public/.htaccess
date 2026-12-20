@@ -7,6 +7,12 @@
   RewriteEngine On
   RewriteBase /
 
+  # SEO-01 — a single canonical hostname (apex). www -> apex with a permanent
+  # redirect, preserving the path and query string, so duplicate hostnames cannot
+  # both be indexed. Placed before the SPA fallback so it always applies.
+  RewriteCond %{HTTP_HOST} ^www\.novaeyecareservice\.com$ [NC]
+  RewriteRule ^(.*)$ https://novaeyecareservice.com/$1 [R=301,L]
+
   # Serve existing files/directories as-is (assets, sitemap.xml, robots.txt, images).
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -19,9 +25,11 @@
 # SEC-04 — defensive HTTP response headers
 # ---------------------------------------------------------------------------
 <IfModule mod_headers.c>
-  # HSTS staged at a short max-age. Increase after HTTPS is verified for ALL
-  # covered hosts. Do NOT add includeSubDomains/preload until every host is verified.
-  Header always set Strict-Transport-Security "max-age=300"
+  # HSTS: staged at 300 s during validation, now raised to 30 days for the apex
+  # host once HTTPS was verified. Deliberately WITHOUT includeSubDomains/preload —
+  # those are only safe once every covered host (e.g. admin.*) is confirmed on
+  # valid HTTPS. Increase the max-age further at the same time as adding them.
+  Header always set Strict-Transport-Security "max-age=2592000"
 
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -34,11 +42,14 @@
   Header always unset X-Powered-By
   Header always unset Server
 
-  # SEC-04 — Content-Security-Policy in REPORT-ONLY mode first. Review the reports
-  # (without capturing sensitive query data), then promote to an enforcing
-  # `Content-Security-Policy` header. Origins are tailored to the current stack:
-  # Google/Firebase Auth, Google Fonts, Google Maps and the Render API.
-  Header always set Content-Security-Policy-Report-Only "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' https://apis.google.com https://www.gstatic.com https://www.googleapis.com https://*.firebaseapp.com https://*.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://nova-backend-881p.onrender.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.google.com https://maps.google.com; form-action 'self'; upgrade-insecure-requests"
+  # SEC-04 — Content-Security-Policy now ENFORCED (report-only during validation
+  # was not a control). Origins are tailored to the real stack: Google/Firebase
+  # Auth, Google Fonts, Google Maps and the Render API. Inline event handlers
+  # (e.g. the former font `onload`) were removed so no 'unsafe-inline' script
+  # allowance is needed; inline styles stay allowed because Tailwind/Radix and the
+  # chart/hero components use them. Rollback: rename the header back to
+  # `Content-Security-Policy-Report-Only` (keeps violations visible, blocks nothing).
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' https://apis.google.com https://www.gstatic.com https://www.googleapis.com https://*.firebaseapp.com https://*.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://nova-backend-881p.onrender.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://accounts.google.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; form-action 'self' https://accounts.google.com https://*.firebaseapp.com; upgrade-insecure-requests"
 </IfModule>
 
 # ---------------------------------------------------------------------------

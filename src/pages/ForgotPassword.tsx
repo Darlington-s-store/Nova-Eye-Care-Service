@@ -56,8 +56,8 @@ const ForgotPassword = () => {
 
       toast.success("Code verified! Set your new password.");
 
-      // The single-use reset token authorizes one password change (SEC-01).
-      sessionStorage.setItem(AUTH_STORAGE_KEYS.resetToken, res.resetToken);
+      // The single-use authorization is now held in an HttpOnly cookie set by the
+      // server (SEC-01) — nothing sensitive is written to browser storage.
       sessionStorage.removeItem(AUTH_STORAGE_KEYS.resetRef);
       navigate("/reset-password");
     } catch (err) {

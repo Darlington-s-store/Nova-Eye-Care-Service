@@ -71,16 +71,17 @@ api.interceptors.response.use(
 
 // Web Storage keys used by the transient auth flows. Only opaque, short-lived
 // server-side references are stored here — never a password, profile, clinical
-// history or OTP code (SEC-01).
+// history, OTP code or password-reset authorization (SEC-01).
 export const AUTH_STORAGE_KEYS = {
   signupDraftRef: 'signup_draft_ref',
   resetRef: 'reset_ref',
-  resetToken: 'reset_token',
 } as const;
 
 // Keys written by older releases. They are removed without ever being read or
 // logged, so any values left behind by a previous build are cleared on upgrade.
-const LEGACY_AUTH_STORAGE_KEYS = ['signup_data', 'signup_otp_token', 'reset_otp'];
+// `reset_token` is included because earlier builds handed the password-reset
+// authorization to the browser; it now lives only in an HttpOnly cookie (SEC-01).
+const LEGACY_AUTH_STORAGE_KEYS = ['signup_data', 'signup_otp_token', 'reset_otp', 'reset_token'];
 
 export const purgeLegacyAuthStorage = () => {
   LEGACY_AUTH_STORAGE_KEYS.forEach((key) => sessionStorage.removeItem(key));
@@ -103,6 +104,10 @@ purgeLegacyAuthStorage();
 export interface AuthResponse {
   token: string;
   user: User;
+  // SEC-02: present when the account has MFA enabled — the password step is not
+  // enough, the caller must complete the second factor via auth.mfaVerify().
+  mfaRequired?: boolean;
+  mfaToken?: string;
 }
 
 export interface User {
@@ -111,6 +116,7 @@ export interface User {
   fullName: string;
   phone?: string;
   role: 'patient' | 'admin' | 'super_admin';
+  mfaEnabled?: boolean;
 }
 
 export interface Profile {
@@ -311,6 +317,24 @@ export const apiService = {
       const { data } = await api.post('/auth/update-password', passwordData);
       return data;
     },
+    // SEC-02: complete the second factor after login returned { mfaRequired: true }.
+    mfaVerify: async (payload: { mfaToken: string; code: string }): Promise<AuthResponse> => {
+      const { data } = await api.post('/auth/mfa/verify', payload);
+      return data;
+    },
+    // SEC-02: opt-in authenticator-app (TOTP) enrolment.
+    mfaSetup: async (): Promise<{ secret: string; otpauthUrl: string; mfaEnabled: boolean }> => {
+      const { data } = await api.post('/auth/mfa/setup');
+      return data;
+    },
+    mfaEnable: async (code: string): Promise<{ enabled: boolean }> => {
+      const { data } = await api.post('/auth/mfa/enable', { code });
+      return data;
+    },
+    mfaDisable: async (code: string): Promise<{ enabled: boolean }> => {
+      const { data } = await api.post('/auth/mfa/disable', { code });
+      return data;
+    },
     adminCreateUser: async (userData: Record<string, unknown>): Promise<void> => {
       await api.post('/auth/admin-create-user', userData);
     },
@@ -366,12 +390,11 @@ export const apiService = {
     verifyResetOtp: async (payload: { resetRef: string; otp: string }): Promise<{
       message: string;
       success: boolean;
-      resetToken: string;
     }> => {
       const { data } = await api.post('/auth/verify-reset-otp', payload);
       return data;
     },
-    resetPassword: async (payload: { resetToken: string; newPassword: string }): Promise<{
+    resetPassword: async (payload: { newPassword: string }): Promise<{
       message: string;
       success: boolean;
     }> => {

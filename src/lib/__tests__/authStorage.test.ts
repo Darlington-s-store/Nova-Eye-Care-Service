@@ -5,22 +5,20 @@ import {
   clearAuthFlowStorage,
 } from "@/lib/api";
 
-const LEGACY_KEYS = ["signup_data", "signup_otp_token", "reset_otp"];
+const LEGACY_KEYS = ["signup_data", "signup_otp_token", "reset_otp", "reset_token"];
 
 beforeEach(() => {
   sessionStorage.clear();
 });
 
 describe("AUTH_STORAGE_KEYS (SEC-01)", () => {
-  it("defines exactly the three opaque reference keys", () => {
+  it("defines exactly the two opaque reference keys", () => {
     expect(Object.keys(AUTH_STORAGE_KEYS).sort()).toEqual([
       "resetRef",
-      "resetToken",
       "signupDraftRef",
     ]);
     expect(AUTH_STORAGE_KEYS.signupDraftRef).toBe("signup_draft_ref");
     expect(AUTH_STORAGE_KEYS.resetRef).toBe("reset_ref");
-    expect(AUTH_STORAGE_KEYS.resetToken).toBe("reset_token");
   });
 
   it("maps every key to a string value", () => {
@@ -31,7 +29,7 @@ describe("AUTH_STORAGE_KEYS (SEC-01)", () => {
 
   it("never exposes sensitive-data keys", () => {
     const values = Object.values(AUTH_STORAGE_KEYS) as string[];
-    for (const suspicious of ["signup_data", "signup_otp_token", "reset_otp"]) {
+    for (const suspicious of ["signup_data", "signup_otp_token", "reset_otp", "reset_token"]) {
       expect(values).not.toContain(suspicious);
     }
   });

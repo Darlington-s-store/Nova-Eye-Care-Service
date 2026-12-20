@@ -70,9 +70,7 @@ const MaintenanceManager = ({ children }: { children: React.ReactNode }) => {
       try {
         const data = await apiService.settings.get();
         if (data) {
-          const isMaint = !!data.maintenanceMode;
-          console.log("Maintenance mode check:", isMaint);
-          setMaintenance(isMaint);
+          setMaintenance(!!data.maintenanceMode);
         } else {
           setMaintenance(false);
         }
@@ -154,6 +152,9 @@ const App = () => (
                 <Route path="/admin/administrators" element={<ProtectedRoute requireSuperAdmin><AdminManagement /></ProtectedRoute>} />
                 <Route path="/admin/monitoring" element={<ProtectedRoute requireSuperAdmin><AdminMonitoring /></ProtectedRoute>} />
 
+                {/* SEO-01 — render the branded 404 for any unmatched route instead
+                    of a blank page (the server still returns the SPA shell). */}
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </MaintenanceManager>
           </Suspense>

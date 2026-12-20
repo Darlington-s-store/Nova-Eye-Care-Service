@@ -29,7 +29,7 @@ import {
   AlertCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { apiService } from "@/lib/api";
 
@@ -1454,6 +1454,17 @@ export const ChatWidget = () => {
                     <Send className="h-4 w-4" />
                   </Button>
                 </form>
+
+                {/* SEC-05 — privacy notice before the patient uses AI chat / voice,
+                    with a link to the full policy. */}
+                <p className="px-4 pb-3 text-[10px] leading-relaxed text-center text-muted-foreground bg-card shrink-0">
+                  Voice and chat are for general enquiries only — please do not share
+                  sensitive medical details. Conversations may be stored to improve
+                  care. See our{" "}
+                  <Link to="/privacy" className="text-primary underline hover:no-underline">
+                    Privacy Policy
+                  </Link>.
+                </p>
               </>
             )}
           </motion.div>

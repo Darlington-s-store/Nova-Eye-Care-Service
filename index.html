@@ -21,20 +21,25 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <!--
-      P-03 — Render-blocking CSS / fonts.
+      P-03 / SEC-04 — Render-blocking CSS / fonts.
       Preconnect to the font + API origins so the first byte arrives sooner, then
-      load the Inter stylesheet NON-blocking (preload → stylesheet on load) with
-      font-display=swap and a matching system fallback in `src/index.css`. The
-      critical path no longer waits on fonts.googleapis.com.
+      fetch the Inter stylesheet NON-blocking with font-display=swap and a matching
+      system fallback in `src/index.css`. The critical path no longer waits on
+      fonts.googleapis.com.
+
+      The stylesheet is preloaded here and promoted to a real stylesheet at runtime
+      by `src/main.tsx` instead of via an inline `onload` handler, so the strict
+      enforced Content-Security-Policy (which blocks inline event handlers) does
+      not break font loading.
     -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://nova-backend-881p.onrender.com" />
     <link
+      id="inter-font"
       rel="preload"
       as="style"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
-import { apiService, AUTH_STORAGE_KEYS, clearAuthFlowStorage } from "@/lib/api";
+import { apiService, clearAuthFlowStorage } from "@/lib/api";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -15,15 +15,6 @@ const ResetPassword = () => {
   const [confirm, setConfirm] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPw, setShowPw] = useState(false);
-  
-  const resetToken = sessionStorage.getItem(AUTH_STORAGE_KEYS.resetToken);
-
-  useEffect(() => {
-    if (!resetToken) {
-      toast.error("Session expired. Please request a new code.");
-      navigate("/forgot-password");
-    }
-  }, [resetToken, navigate]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,9 +31,10 @@ const ResetPassword = () => {
 
     setLoading(true);
     try {
-      const res = await apiService.auth.resetPassword({ 
-        resetToken, 
-        newPassword: password 
+      // The single-use authorization travels automatically in the HttpOnly reset
+      // cookie set during OTP verification (SEC-01) — no token is sent by the client.
+      const res = await apiService.auth.resetPassword({
+        newPassword: password
       });
 
       if (!res.success) throw new Error(res.message || "Failed to reset password");
@@ -51,9 +43,13 @@ const ResetPassword = () => {
       clearAuthFlowStorage();
       navigate("/login");
     } catch (err) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
+      const error = err as { response?: { data?: { message?: string }; status?: number }; message?: string };
       const message = error.response?.data?.message || error.message || String(err);
       toast.error(message);
+      // Missing, expired or already-used authorization — send the user back to restart.
+      if (error.response?.status === 400) {
+        navigate("/forgot-password");
+      }
     } finally {
       setLoading(false);
     }

@@ -12,6 +12,9 @@ const AdminLogin = () => {
   const [loading, setLoading] = useState(false);
   const [show, setShow] = useState(false);
   const [form, setForm] = useState({ email: "", password: "" });
+  // SEC-02: non-empty once the password step succeeded on an MFA-protected account.
+  const [mfaToken, setMfaToken] = useState("");
+  const [mfaCode, setMfaCode] = useState("");
 
   useEffect(() => {
     const check = async () => {
@@ -36,6 +39,16 @@ const AdminLogin = () => {
     setLoading(true);
     try {
       const data = await apiService.auth.login(form);
+
+      // SEC-02: a correct password on an MFA-protected account only yields a
+      // short-lived challenge — collect the authenticator code next.
+      if (data.mfaRequired && data.mfaToken) {
+        setMfaToken(data.mfaToken);
+        setMfaCode("");
+        toast.info("Enter the 6-digit code from your authenticator app.");
+        return;
+      }
+
       if (data.user.role !== "admin" && data.user.role !== "super_admin") {
         apiService.auth.logout();
         toast.error("This account does not have admin access.");
@@ -47,6 +60,30 @@ const AdminLogin = () => {
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
       toast.error(error.response?.data?.message || (err as Error).message || "Login failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onVerifyMfa = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!mfaCode.trim()) {
+      return toast.error("Enter the code from your authenticator app.");
+    }
+    setLoading(true);
+    try {
+      const data = await apiService.auth.mfaVerify({ mfaToken, code: mfaCode.trim() });
+      if (data.user.role !== "admin" && data.user.role !== "super_admin") {
+        apiService.auth.logout();
+        toast.error("This account does not have admin access.");
+        return;
+      }
+      await refresh();
+      toast.success("Identity verified. Welcome back.");
+      window.location.href = "/admin";
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      toast.error(error.response?.data?.message || "Verification failed");
     } finally {
       setLoading(false);
     }
@@ -76,11 +113,59 @@ const AdminLogin = () => {
             </div>
           </div>
 
-          <h1 className="text-center text-3xl font-semibold tracking-tight text-white">Welcome</h1>
+          <h1 className="text-center text-3xl font-semibold tracking-tight text-white">
+            {mfaToken ? "Verification" : "Welcome"}
+          </h1>
           <p className="mt-2 text-center text-xs font-medium text-white/70">
-            Sign in to the NOVA Eye Care admin console
+            {mfaToken
+              ? "Enter the code from your authenticator app"
+              : "Sign in to the NOVA Eye Care admin console"}
           </p>
 
+          {mfaToken ? (
+            <form onSubmit={onVerifyMfa} className="mt-8 space-y-4">
+              <label className="sr-only" htmlFor="admin-mfa">
+                Authenticator code
+              </label>
+              <input
+                id="admin-mfa"
+                type="text"
+                required
+                autoFocus
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]*"
+                maxLength={6}
+                placeholder="6-digit code"
+                value={mfaCode}
+                onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, ""))}
+                className="h-14 w-full rounded-full border border-white/25 bg-white/15 px-6 text-center text-lg font-semibold tracking-[0.4em] text-white placeholder:text-sm placeholder:tracking-normal placeholder:text-white/70 outline-none transition focus:border-white/50 focus:bg-white/20"
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#7f2b4d] text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#6d2440] disabled:cursor-not-allowed disabled:opacity-70"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" /> Verifying…
+                  </>
+                ) : (
+                  "Verify"
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMfaToken("");
+                  setMfaCode("");
+                }}
+                className="w-full text-center text-xs font-medium text-white/70 transition-colors hover:text-white"
+              >
+                Back to sign in
+              </button>
+            </form>
+          ) : (
           <form onSubmit={onSignIn} className="mt-8 space-y-4">
             <label className="sr-only" htmlFor="admin-email">
               Email
@@ -134,6 +219,7 @@ const AdminLogin = () => {
               )}
             </button>
           </form>
+          )}
         </div>
       </div>
     </div>

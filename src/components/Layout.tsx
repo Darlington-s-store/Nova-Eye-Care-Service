@@ -4,6 +4,7 @@ import { Footer } from "./Footer";
 import { AnnouncementBanner } from "./AnnouncementBanner";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
+import { usePageMeta } from "@/lib/seo";
 
 // P-04 — The chat/voice concierge is a large first-party module (speech synthesis,
 // speech recognition, the whole conversation UI). It is not needed for first paint,
@@ -15,6 +16,9 @@ const ChatWidget = lazy(() => import("./ChatWidget").then((m) => ({ default: m.C
 export const Layout = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
   const [showChat, setShowChat] = useState(false);
+
+  // SEO-01 — keep <title>/description/canonical in sync with the public route.
+  usePageMeta();
 
   useEffect(() => {
     const w = window as Window & {

@@ -131,12 +131,13 @@ export const Hero = ({ hero }: HeroProps) => {
 
       {/* Slideshow Indicator Dots */}
       {bgImages.length > 1 && (
-        <div className="absolute bottom-6 sm:bottom-8 left-0 right-0 flex justify-center gap-1.5 z-20">
+        <div className="absolute bottom-6 sm:bottom-8 left-0 right-0 flex justify-center gap-2 z-20">
           {bgImages.map((_, idx) => (
             <button
               key={idx}
+              type="button"
               onClick={() => setCurrentBgIndex(idx)}
-              className="p-2 -m-1 rounded-full focus-visible:outline-2 focus-visible:outline-white"
+              className="flex h-6 w-6 items-center justify-center rounded-full transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-white"
               aria-label={`Go to slide ${idx + 1}`}
               aria-current={idx === currentBgIndex}
             >

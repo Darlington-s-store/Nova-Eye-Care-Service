@@ -80,6 +80,14 @@ const Login = () => {
         email: signin.email,
         password: signin.password
       });
+
+      // SEC-02: staff/admin accounts with two-factor auth must finish the
+      // authenticator step, which lives in the admin console sign-in screen.
+      if (res.mfaRequired) {
+        toast.error("This account requires two-factor verification. Please sign in from the admin console.");
+        return;
+      }
+
       await refresh();
       sessionStorage.setItem("nova_just_logged_in", "true");
       toast.success("Welcome back!");

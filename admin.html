@@ -9,14 +9,15 @@
     <meta name="description" content="NOVA Eye Care Services administration, clinical operations, appointments, and patient records management portal." />
     <meta name="robots" content="noindex, nofollow" />
 
-    <!-- P-03 — load Inter off the critical path (see index.html for rationale). -->
+    <!-- P-03 / SEC-04 — load Inter off the critical path (see index.html for rationale);
+         the stylesheet is promoted at runtime by src/admin-main.tsx, not an inline onload. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      id="inter-font"
       rel="preload"
       as="style"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />

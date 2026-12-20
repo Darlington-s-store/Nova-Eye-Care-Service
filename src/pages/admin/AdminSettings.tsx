@@ -8,7 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { apiService } from "@/lib/api";
 import { toast } from "sonner";
-import { Shield, Lock, Mail, User, Loader2, Save, Clock, ShieldAlert, MessageSquare, Globe, Edit, Bell } from "lucide-react";
+import { Shield, Lock, Mail, User, Loader2, Save, Clock, ShieldAlert, MessageSquare, Globe, Edit, Bell, ShieldCheck } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import { ClinicContact } from "@/lib/cms";
 import { useAuth } from "@/hooks/useAuth";
 import { NotificationPrompt } from "@/components/NotificationPrompt";
@@ -18,6 +19,12 @@ const AdminSettings = () => {
   const [loading, setLoading] = useState(false);
   const [profile, setProfile] = useState({ fullName: "", email: "" });
   const [passwords, setPasswords] = useState({ current: "", new: "", confirm: "" });
+  // SEC-02: opt-in authenticator-app (TOTP) two-factor authentication.
+  const [mfaEnabled, setMfaEnabled] = useState(false);
+  const [mfaSetupData, setMfaSetupData] = useState<{ secret: string; otpauthUrl: string } | null>(null);
+  const [mfaCode, setMfaCode] = useState("");
+  const [mfaDisableCode, setMfaDisableCode] = useState("");
+  const [mfaLoading, setMfaLoading] = useState(false);
   const [websiteInfo, setWebsiteInfo] = useState<ClinicContact | null>(null);
   const [clinic, setClinic] = useState({
     id: "",
@@ -43,6 +50,7 @@ const AdminSettings = () => {
           fullName: user.fullName || "",
           email: user.email || "",
         });
+        setMfaEnabled(!!user.mfaEnabled);
       }
 
       const settings = await apiService.settings.get();
@@ -139,6 +147,61 @@ const AdminSettings = () => {
       toast.error(error.response?.data?.message || "Failed to update password");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleStartMfaSetup = async () => {
+    setMfaLoading(true);
+    try {
+      const data = await apiService.auth.mfaSetup();
+      setMfaSetupData({ secret: data.secret, otpauthUrl: data.otpauthUrl });
+      setMfaCode("");
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      toast.error(error.response?.data?.message || "Could not start two-factor setup");
+    } finally {
+      setMfaLoading(false);
+    }
+  };
+
+  const handleConfirmMfa = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!mfaCode.trim()) {
+      toast.error("Enter the 6-digit code from your authenticator app");
+      return;
+    }
+    setMfaLoading(true);
+    try {
+      await apiService.auth.mfaEnable(mfaCode.trim());
+      setMfaEnabled(true);
+      setMfaSetupData(null);
+      setMfaCode("");
+      toast.success("Two-factor authentication is now enabled");
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      toast.error(error.response?.data?.message || "Could not verify that code");
+    } finally {
+      setMfaLoading(false);
+    }
+  };
+
+  const handleDisableMfa = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!mfaDisableCode.trim()) {
+      toast.error("Enter a current code to turn off two-factor authentication");
+      return;
+    }
+    setMfaLoading(true);
+    try {
+      await apiService.auth.mfaDisable(mfaDisableCode.trim());
+      setMfaEnabled(false);
+      setMfaDisableCode("");
+      toast.success("Two-factor authentication disabled");
+    } catch (err) {
+      const error = err as { response?: { data?: { message?: string } } };
+      toast.error(error.response?.data?.message || "Could not disable two-factor authentication");
+    } finally {
+      setMfaLoading(false);
     }
   };
 
@@ -432,6 +495,108 @@ const AdminSettings = () => {
                 Update Security Credentials
               </Button>
             </form>
+          </Card>
+        </section>
+
+        {/* SEC-02: opt-in two-factor authentication */}
+        <section className="grid md:grid-cols-3 gap-6 pt-6 border-t">
+          <div className="md:col-span-1">
+            <h2 className="text-lg font-semibold mb-1 flex items-center gap-2">
+              <ShieldCheck className="h-5 w-5 text-primary" />
+              Two-Factor Authentication
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Require a 6-digit code from an authenticator app when you sign in. This is optional and off by default.
+            </p>
+          </div>
+          <Card className="md:col-span-2 p-6 border">
+            {mfaEnabled ? (
+              <form onSubmit={handleDisableMfa} className="space-y-4">
+                <div className="flex items-center gap-2 text-sm font-semibold text-emerald-600">
+                  <ShieldCheck className="h-4 w-4" /> Two-factor authentication is ON
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  You will be asked for an authenticator code each time you sign in. Enter a current code below to turn it off.
+                </p>
+                <div className="space-y-2">
+                  <Label htmlFor="mfa_disable_code">Authenticator code</Label>
+                  <Input
+                    id="mfa_disable_code"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    value={mfaDisableCode}
+                    onChange={(e) => setMfaDisableCode(e.target.value.replace(/\D/g, ""))}
+                    placeholder="6-digit code"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  variant="outline"
+                  disabled={mfaLoading}
+                  className="w-full sm:w-auto border-destructive/30 text-destructive hover:bg-destructive/5"
+                >
+                  {mfaLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <ShieldAlert className="h-4 w-4 mr-2" />}
+                  Turn off two-factor authentication
+                </Button>
+              </form>
+            ) : mfaSetupData ? (
+              <form onSubmit={handleConfirmMfa} className="space-y-5">
+                <div className="space-y-3">
+                  <Label className="text-sm font-semibold">1. Scan this code with your authenticator app</Label>
+                  <div className="flex flex-col sm:flex-row items-center gap-5">
+                    <div className="rounded-xl border bg-white p-3">
+                      <QRCodeSVG value={mfaSetupData.otpauthUrl} size={168} />
+                    </div>
+                    <div className="space-y-2 text-xs">
+                      <p className="text-muted-foreground">Can&apos;t scan? Enter this setup key manually:</p>
+                      <code className="block break-all rounded-md bg-muted px-3 py-2 font-mono text-[12px]">
+                        {mfaSetupData.secret}
+                      </code>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="mfa_code">2. Enter the 6-digit code shown in the app</Label>
+                  <Input
+                    id="mfa_code"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    value={mfaCode}
+                    onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, ""))}
+                    placeholder="123456"
+                  />
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button type="submit" variant="hero" disabled={mfaLoading}>
+                    {mfaLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <ShieldCheck className="h-4 w-4 mr-2" />}
+                    Verify &amp; enable
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    disabled={mfaLoading}
+                    onClick={() => {
+                      setMfaSetupData(null);
+                      setMfaCode("");
+                    }}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              </form>
+            ) : (
+              <div className="space-y-4">
+                <p className="text-sm text-muted-foreground">
+                  Add an extra layer of security using Google Authenticator, Authy, Microsoft Authenticator or any TOTP app.
+                </p>
+                <Button type="button" variant="hero" onClick={handleStartMfaSetup} disabled={mfaLoading} className="w-full sm:w-auto">
+                  {mfaLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <ShieldCheck className="h-4 w-4 mr-2" />}
+                  Enable two-factor authentication
+                </Button>
+              </div>
+            )}
           </Card>
         </section>
 

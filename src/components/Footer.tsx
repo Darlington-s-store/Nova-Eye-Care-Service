@@ -37,24 +37,24 @@ export const Footer = () => {
         </div>
 
         <div>
-          <h4 className="font-bold mb-4 text-xs uppercase tracking-widest text-[#aebac4]">Quick Links</h4>
+          <h3 className="font-bold mb-4 text-xs uppercase tracking-widest text-[#aebac4]">Quick Links</h3>
           <ul className="space-y-3 text-sm text-slate-300">
-            <li><Link to="/services" className="hover:text-white hover:underline transition-colors">Services</Link></li>
-            <li><Link to="/book" className="hover:text-white hover:underline transition-colors">Book Appointment</Link></li>
-            <li><Link to="/dvla" className="hover:text-white hover:underline transition-colors">DVLA Eye Testing</Link></li>
-            <li><Link to="/about" className="hover:text-white hover:underline transition-colors">About Us</Link></li>
-            <li><Link to="/contact" className="hover:text-white hover:underline transition-colors">Contact</Link></li>
-            <li><Link to="/privacy" className="hover:text-white hover:underline transition-colors">Privacy Policy</Link></li>
+            <li><Link to="/services" className="inline-flex items-center py-1 hover:text-white hover:underline transition-colors">Services</Link></li>
+            <li><Link to="/book" className="inline-flex items-center py-1 hover:text-white hover:underline transition-colors">Book Appointment</Link></li>
+            <li><Link to="/dvla" className="inline-flex items-center py-1 hover:text-white hover:underline transition-colors">DVLA Eye Testing</Link></li>
+            <li><Link to="/about" className="inline-flex items-center py-1 hover:text-white hover:underline transition-colors">About Us</Link></li>
+            <li><Link to="/contact" className="inline-flex items-center py-1 hover:text-white hover:underline transition-colors">Contact</Link></li>
+            <li><Link to="/privacy" className="inline-flex items-center py-1 hover:text-white hover:underline transition-colors">Privacy Policy</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="font-bold mb-4 text-xs uppercase tracking-widest text-[#aebac4]">Contact Info</h4>
+          <h3 className="font-bold mb-4 text-xs uppercase tracking-widest text-[#aebac4]">Contact Info</h3>
           <ul className="space-y-3 text-sm text-slate-300">
             {[clinic?.phone1 || CLINIC.phones[0], clinic?.phone2].filter(Boolean).map((p) => (
               <li key={p} className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-[#6a8a9d] shrink-0" />
-                <a href={`tel:${p}`} className="hover:text-white hover:underline transition-colors">{p}</a>
+                <a href={`tel:${p}`} className="inline-flex items-center py-1 hover:text-white hover:underline transition-colors">{p}</a>
               </li>
             ))}
             <li className="flex items-center gap-3">
@@ -75,9 +75,9 @@ export const Footer = () => {
         </div>
       </div>
       <div className="border-t border-[#002f4a] py-6 bg-black/10">
-        <div className="container text-xs text-slate-400 text-center">
+        <div className="container text-xs text-slate-300 text-center">
           © {new Date().getFullYear()} NOVA Eye Care Services. All rights reserved. ·{" "}
-          <Link to="/privacy" className="hover:text-white hover:underline transition-colors">Privacy Policy</Link>
+          <Link to="/privacy" className="inline-flex items-center py-1 hover:text-white hover:underline transition-colors">Privacy Policy</Link>
         </div>
       </div>
     </footer>

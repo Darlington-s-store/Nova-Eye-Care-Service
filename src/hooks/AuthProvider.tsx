@@ -72,6 +72,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     checkAuth();
   }, [checkAuth]);
 
+  // SEC-02: revoke the server session and clear local auth state so guards and
+  // the admin login bounce logic immediately see the signed-out state.
+  const signOut = useCallback(async () => {
+    await apiService.auth.logout();
+    setUser(null);
+    setRoles([]);
+  }, []);
+
   const value: AuthContextType = {
     user,
     session: user,
@@ -80,7 +88,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     isAdmin: roles.includes("admin") || roles.includes("super_admin"),
     isPatient: roles.includes("patient") && !roles.includes("admin") && !roles.includes("super_admin"),
     loading,
-    refresh: checkAuth
+    refresh: checkAuth,
+    signOut
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

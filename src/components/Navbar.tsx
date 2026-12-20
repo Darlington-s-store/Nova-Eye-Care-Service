@@ -4,7 +4,6 @@ import { Menu, X, LogOut, User, LayoutDashboard, ChevronDown, ShieldCheck } from
 import logo from "@/assets/logo.jpeg";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
-import { apiService } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import {
@@ -28,7 +27,7 @@ const links = [
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const { session, refresh, isAdmin } = useAuth();
+  const { session, signOut, isAdmin } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -58,8 +57,7 @@ export const Navbar = () => {
 
   const handleLogout = async () => {
     try {
-      apiService.auth.logout();
-      await refresh();
+      await signOut();
       toast.success("Signed out successfully");
       navigate("/");
     } catch (error) {

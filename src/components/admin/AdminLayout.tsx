@@ -13,7 +13,6 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { apiService } from "@/lib/api";
 import {
   LayoutDashboard,
   CalendarDays,
@@ -132,7 +131,7 @@ interface AdminLayoutProps {
 export const AdminLayout = ({ children, title, subtitle }: AdminLayoutProps) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, isSuperAdmin } = useAuth();
+  const { user, isSuperAdmin, signOut } = useAuth();
 
   const initials = (user?.fullName || user?.email || "Administrator")
     .trim()
@@ -142,8 +141,10 @@ export const AdminLayout = ({ children, title, subtitle }: AdminLayoutProps) => 
     .join("")
     .toUpperCase();
   
-  const signOut = () => {
-    apiService.auth.logout();
+  const handleSignOut = async () => {
+    // Clear local auth state first so the /admin/login bounce logic does not
+    // immediately redirect an authenticated admin back to /admin.
+    await signOut();
     navigate(location.pathname.startsWith("/admin") ? "/admin/login" : "/login", { replace: true });
   };
 
@@ -210,7 +211,7 @@ export const AdminLayout = ({ children, title, subtitle }: AdminLayoutProps) => 
                   </DropdownMenuItem>
                   <DropdownMenuSeparator className="my-1" />
                   <DropdownMenuItem 
-                    onClick={signOut}
+                    onClick={handleSignOut}
                     className="cursor-pointer focus:bg-slate-100 text-slate-700 focus:text-slate-900 font-medium py-2 px-3 rounded-md flex items-center gap-2"
                   >
                     <LogOut className="h-4 w-4" />

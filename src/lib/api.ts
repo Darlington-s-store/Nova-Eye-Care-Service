@@ -312,9 +312,14 @@ export const apiService = {
       const { data } = await api.post('/auth/google', { idToken });
       return data;
     },
-    logout: () => {
+    logout: async () => {
       // SEC-02: revoke the session server-side and clear the HttpOnly cookie.
-      api.post('/auth/logout').catch(() => { /* best-effort */ });
+      // Awaitable so callers can reset local UI state only after the request settles.
+      try {
+        await api.post('/auth/logout');
+      } catch {
+        /* best-effort — the caller still clears local state */
+      }
       clearAuthFlowStorage();
     },
     getSession: async (): Promise<User | null> => {

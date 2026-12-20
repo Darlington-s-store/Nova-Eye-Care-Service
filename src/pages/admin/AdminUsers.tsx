@@ -146,7 +146,9 @@ const AdminUsers = () => {
     if (!selectedUser) return;
     setSaving(true);
     try {
-      await apiService.profiles.updateByAdmin(selectedUser.id, editForm as Record<string, unknown>);
+      const updates = { ...editForm };
+      if (!isSuperAdmin) delete updates.role;
+      await apiService.profiles.updateByAdmin(selectedUser.id, updates);
       
       await apiService.medical.updateHistory({
         ocularHistory: editForm.ocularHistory || "",
@@ -539,50 +541,27 @@ const AdminUsers = () => {
                   </div>
                 </Card>
 
-                {/* System Settings & Administrative Details */}
-                <Card className="p-6 border-border/40 relative overflow-hidden">
-                  <div className="absolute top-0 left-0 w-1.5 h-full bg-slate-800" />
-                  <h3 className="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center gap-2">
-                    <Shield className="h-4 w-4 text-slate-800" /> System Account Settings
-                  </h3>
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <Label htmlFor="edit-role">User Role</Label>
-                        {!isSuperAdmin && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                            <Lock className="w-3 h-3" /> Super Admin Only
-                          </span>
-                        )}
-                      </div>
-                      <Select 
-                        value={editForm.role || "user"} 
-                        onValueChange={(val) => setEditForm(prev => ({ ...prev, role: val }))}
-                        disabled={!isSuperAdmin}
-                      >
-                        <SelectTrigger id="edit-role" className={`rounded-xl ${!isSuperAdmin ? "opacity-60 cursor-not-allowed" : ""}`}>
-                          <SelectValue placeholder="Select role" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="user">Patient (User)</SelectItem>
-                          {isSuperAdmin && (
-                            <>
-                              <SelectItem value="admin">Administrator</SelectItem>
-                              <SelectItem value="super_admin">Super Administrator (Overall Boss)</SelectItem>
-                            </>
-                          )}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="p-4 bg-muted/40 rounded-xl border border-muted/50 text-xs text-muted-foreground leading-relaxed">
-                      {isSuperAdmin ? (
-                        <>Assigning <strong>Super Administrator</strong> grants overarching privileges over all system telemetry, administrative personnel, and security lockouts.</>
-                      ) : (
-                        <>Role assignments and elevations are reserved strictly for the <strong>Super Administrator</strong>.</>
-                      )}
-                    </div>
-                  </div>
-                </Card>
+                {isSuperAdmin && (
+                  <Card className="space-y-3 p-6 border-border/40">
+                    <Label htmlFor="edit-role">User Role</Label>
+                    <Select
+                      value={editForm.role || "user"}
+                      onValueChange={(role) => setEditForm(prev => ({ ...prev, role }))}
+                    >
+                      <SelectTrigger id="edit-role" className="rounded-xl">
+                        <SelectValue placeholder="Select role" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="user">Patient (User)</SelectItem>
+                        <SelectItem value="admin">Administrator</SelectItem>
+                        <SelectItem value="super_admin">Super Administrator</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-muted-foreground">
+                      Super administrators can manage administrators and view security activity.
+                    </p>
+                  </Card>
+                )}
 
                 {/* Save and Cancel Quick Actions in Sidebar */}
                 <div className="flex gap-3 justify-end">

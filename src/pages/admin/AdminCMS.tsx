@@ -438,13 +438,13 @@ export default function AdminCMS() {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-bold ml-1">Google Maps Query (Landmark)</label>
+                <label className="text-sm font-bold ml-1">Map coordinates (latitude, longitude)</label>
                 <Input 
                   value={sections.clinic?.mapQuery || ""} 
                   onChange={(e) => updateSection("clinic", { ...sections.clinic, mapQuery: e.target.value })}
-                  placeholder="e.g. M7XW+5QG, Sunyani Rd, Kumasi, inside Kan Royal Filling Station, Abuakwa, Kumasi"
+                  placeholder="6.69796, -1.70304"
                 />
-                <p className="text-xs text-muted-foreground italic px-1">This will be used for the map embed and directions link.</p>
+                <p className="text-xs text-muted-foreground italic px-1">Enter decimal coordinates for the Mapbox pin and directions. Text addresses use the default clinic pin.</p>
               </div>
             </div>
           </Card>

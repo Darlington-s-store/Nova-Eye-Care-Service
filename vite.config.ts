@@ -98,6 +98,8 @@ export default defineConfig(({ mode }) => {
         apply: "build",
         exclude: [/node_modules/],
         options: {
+          // Vite needs literal dynamic imports to discover lazy routes and map code.
+          ignoreImports: true,
           compact: true,
           identifierNamesGenerator: "hexadecimal",
           renameGlobals: false,

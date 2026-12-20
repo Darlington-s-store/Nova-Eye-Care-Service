@@ -218,7 +218,6 @@ const Home = () => {
             title="NOVA Eye Care clinic location"
             mapQuery={clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304"}
             address={clinic?.address || CLINIC.address}
-            className="h-[400px] rounded-xl border border-slate-200"
           />
         </div>
       </section>

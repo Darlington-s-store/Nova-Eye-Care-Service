@@ -166,29 +166,12 @@ const Contact = () => {
              transition={{ delay: 0.4 }}
              className="relative group"
           >
-            <Card className="overflow-hidden border-border/60 rounded-3xl shadow-card h-[400px] relative z-0">
-              <MapEmbed
-                title="NOVA Eye Care Location"
-                mapQuery={clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304"}
-                address={clinic?.address || CLINIC.address}
-                className="h-full"
-                filter="grayscale(0.2) contrast(1.1) brightness(0.95)"
-              />
-              <div className="absolute bottom-4 left-4 right-4 bg-background/85 backdrop-blur-lg p-4 rounded-2xl border border-border/50 shadow-md flex items-center justify-between pointer-events-auto md:translate-y-20 md:group-hover:translate-y-0 translate-y-0 transition-all duration-500 ease-out z-10">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-white shrink-0">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">Visit Us</div>
-                    <div className="text-sm font-bold text-foreground line-clamp-1">{clinic?.address || CLINIC.address}</div>
-                  </div>
-                </div>
-                <Button size="default" variant="outline" className="rounded-xl h-11 px-5 pointer-events-auto shadow-sm font-bold border-primary/20 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shrink-0" onClick={() => window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304")}`, '_blank')}>
-                  Get Directions
-                </Button>
-              </div>
-            </Card>
+            <MapEmbed
+              title="NOVA Eye Care Location"
+              mapQuery={clinic?.mapQuery || CLINIC.mapQuery || "6.69796,-1.70304"}
+              address={clinic?.address || CLINIC.address}
+              filter="grayscale(0.2) contrast(1.1) brightness(0.95)"
+            />
           </motion.div>
         </div>
 

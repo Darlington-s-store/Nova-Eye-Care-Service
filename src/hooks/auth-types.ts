@@ -15,5 +15,5 @@ export interface AuthContextType {
   isAdmin: boolean;
   isPatient: boolean;
   loading: boolean;
-  refresh: () => Promise<void>;
+  refresh: () => Promise<boolean>;
 }

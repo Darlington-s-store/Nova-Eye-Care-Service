@@ -309,6 +309,10 @@ export const apiService = {
       api.post('/auth/logout').catch(() => { /* best-effort */ });
       clearAuthFlowStorage();
     },
+    getSession: async (): Promise<User | null> => {
+      const { data } = await api.get('/auth/session');
+      return data;
+    },
     getMe: async (): Promise<User> => {
       const { data } = await api.get('/auth/me');
       return data;

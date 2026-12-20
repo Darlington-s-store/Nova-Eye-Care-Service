@@ -8,7 +8,7 @@ import logo from "@/assets/logo.jpeg";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
-  const { refresh } = useAuth();
+  const { refresh, isAdmin, loading: checkingSession } = useAuth();
   const [loading, setLoading] = useState(false);
   const [show, setShow] = useState(false);
   const [form, setForm] = useState({ email: "", password: "" });
@@ -17,19 +17,8 @@ const AdminLogin = () => {
   const [mfaCode, setMfaCode] = useState("");
 
   useEffect(() => {
-    const check = async () => {
-      // SEC-02: the session is cookie-based, so probe /auth/me directly.
-      try {
-        const user = await apiService.auth.getMe();
-        if (user && (user.role === "admin" || user.role === "super_admin")) {
-          navigate("/admin", { replace: true });
-        }
-      } catch {
-        // Token might be invalid, just stay on login
-      }
-    };
-    check();
-  }, [navigate]);
+    if (!checkingSession && isAdmin) navigate("/admin", { replace: true });
+  }, [checkingSession, isAdmin, navigate]);
 
   const onSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,9 +43,11 @@ const AdminLogin = () => {
         toast.error("This account does not have admin access.");
         return;
       }
-      await refresh();
+      if (!(await refresh())) {
+        toast.error("Could not confirm your session. Check that cookies are allowed and try again.");
+        return;
+      }
       toast.success(data.user.role === "super_admin" ? "Welcome, Super Admin" : "Welcome, Admin");
-      window.location.href = "/admin";
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
       toast.error(error.response?.data?.message || (err as Error).message || "Login failed");
@@ -78,9 +69,11 @@ const AdminLogin = () => {
         toast.error("This account does not have admin access.");
         return;
       }
-      await refresh();
+      if (!(await refresh())) {
+        toast.error("Could not confirm your session. Check that cookies are allowed and try again.");
+        return;
+      }
       toast.success("Identity verified. Welcome back.");
-      window.location.href = "/admin";
     } catch (err) {
       const error = err as { response?: { data?: { message?: string } } };
       toast.error(error.response?.data?.message || "Verification failed");
@@ -143,7 +136,7 @@ const AdminLogin = () => {
               />
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || checkingSession}
                 className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#7f2b4d] text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#6d2440] disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {loading ? (
@@ -207,7 +200,7 @@ const AdminLogin = () => {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || checkingSession}
               className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#7f2b4d] text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#6d2440] disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading ? (

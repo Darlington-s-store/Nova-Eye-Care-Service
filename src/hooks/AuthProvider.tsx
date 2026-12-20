@@ -10,10 +10,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const checkAuth = useCallback(async () => {
     // SEC-02/S-01: the session is carried solely by the HttpOnly cookie, so we
-    // always probe /auth/me. No token is read from or written to Web Storage.
+    // check the optional session endpoint. No token is read from or written to Web Storage.
     const attemptGetMe = async (isRetry = false): Promise<boolean> => {
       try {
-        const data = await apiService.auth.getMe();
+        const data = await apiService.auth.getSession();
+        if (!data) {
+          setUser(null);
+          setRoles([]);
+          return false;
+        }
         
         // Map backend roles to frontend roles (super_admin, admin, patient)
         let frontendRole: Role = 'patient';
@@ -57,7 +62,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     };
 
     try {
-      await attemptGetMe(false);
+      return await attemptGetMe(false);
     } finally {
       setLoading(false);
     }

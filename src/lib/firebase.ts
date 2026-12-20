@@ -1,7 +1,6 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, signInWithPopup, Auth } from 'firebase/auth';
 import { getMessaging, getToken, onMessage, Messaging, isSupported } from 'firebase/messaging';
-import { getAnalytics, isSupported as isAnalyticsSupported, Analytics } from 'firebase/analytics';
 import { apiService } from './api';
 
 // Frontend Firebase configuration using Vite environment variables with live defaults
@@ -20,19 +19,12 @@ const VAPID_KEY = import.meta.env.VITE_FIREBASE_VAPID_KEY || '';
 // Initialize Firebase App safely
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
-let analytics: Analytics | null = null;
 let messagingPromise: Promise<Messaging | null> | null = null;
 
 try {
   app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
   auth = getAuth(app);
-  if (typeof window !== 'undefined') {
-    isAnalyticsSupported().then((supported) => {
-      if (supported && app) {
-        analytics = getAnalytics(app);
-      }
-    }).catch(() => {});
-  }
+
 } catch (err) {
   console.warn('[Firebase] Initialization warning:', err);
 }
@@ -190,4 +182,4 @@ export const signInWithGoogleFirebase = async () => {
   };
 };
 
-export { app, auth, analytics, messagingPromise };
+export { app, auth, messagingPromise };

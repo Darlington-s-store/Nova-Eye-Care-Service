@@ -15,6 +15,10 @@ This project supports **Dual-Target Deployment** from a single repository. You c
 
 Both apps share the same backend API (`VITE_API_URL`), authentication system, UI components, and TypeScript models, eliminating duplicate code maintenance.
 
+Set `VITE_API_URL=https://nova-backend-881p.onrender.com/api` in the frontend build environment while the clinic API subdomain is unavailable. Rebuild both apps after changing this value. Vite embeds the URL in the JavaScript files. Deploy each new HTML entry point together with its matching assets and refresh any cached HTML.
+
+Before switching to a custom API hostname, verify DNS, HTTPS, and the response from `/api/auth/session` on that host. Test sign-in, page refresh, and a CSRF-protected write from each frontend. The direct Render URL is cross-site, so browser cookie restrictions can affect those checks.
+
 ---
 
 ## 2. Environment Variables

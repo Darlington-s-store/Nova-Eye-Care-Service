@@ -12,6 +12,9 @@ const api = axios.create({
   },
 });
 
+// Render cookies belong to the API origin. Keep only the CSRF header in memory.
+let csrfHeader: string | null = null;
+
 // Read a non-HttpOnly cookie (used for the CSRF double-submit token).
 const getCookie = (name: string): string | null => {
   const match = document.cookie.match(
@@ -44,7 +47,7 @@ const toCamel = (obj: any): any => {
 api.interceptors.request.use((config) => {
   const method = (config.method || 'get').toLowerCase();
   if (['post', 'put', 'patch', 'delete'].includes(method)) {
-    const csrf = getCookie('nova_csrf');
+    const csrf = csrfHeader || getCookie('nova_csrf');
     if (csrf) config.headers['X-CSRF-Token'] = csrf;
   }
   return config;
@@ -53,6 +56,11 @@ api.interceptors.request.use((config) => {
 // Add interceptor for response conversion and error normalization
 api.interceptors.response.use(
   (response) => {
+    const csrf = response.headers['x-csrf-token'];
+    if (typeof csrf === 'string' && csrf) csrfHeader = csrf;
+    else if (response.config.url === '/auth/logout' || response.config.url === '/auth/session') {
+      csrfHeader = null;
+    }
     if (response.data) {
       response.data = toCamel(response.data);
     }
